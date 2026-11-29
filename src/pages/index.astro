@@ -88,7 +88,7 @@ const streamLinks = {
 				class="absolute inset-0 w-full h-full mix-blend-screen opacity-75 background-sky-mask"
 			></canvas>
 
-			<!-- Capa de Títulos del Repertorio (16 canciones que aparecen poco a poco como estelas fugaces) -->
+			<!-- Capa de Títulos del Repertorio (15 temas que aparecen poco a poco como estelas fugaces) -->
 			<div
 				id="song-constellation"
 				class="absolute inset-0 w-full h-full overflow-hidden"
@@ -374,8 +374,10 @@ const streamLinks = {
 				<div id="state-form">
 					<form
 						id="vip-form"
-						data-endpoint={import.meta.env.PUBLIC_WEBHOOK_URL ||
-							"https://script.google.com/macros/s/AKfycbw6hLROxqC1mIc2-BG8mfqdWTtqAriYIzTm59JnGsA4Tm3EuH7MWXz1kkj1ZPqlbPgb/exec"}
+						action="https://marmoransoprano.ipzmarketing.com/f/Pt5y2GLjPBI"
+						method="post"
+						accept-charset="UTF-8"
+						data-endpoint="https://marmoransoprano.ipzmarketing.com/f/Pt5y2GLjPBI"
 						class="w-full flex flex-col items-center"
 					>
 						<div
@@ -459,7 +461,7 @@ const streamLinks = {
 									data-i18n="rgpdPrefix"
 									class="group-hover:text-[#F7E6CA]/90 transition-colors"
 								>
-									Acepto recibir el aviso del estreno y la
+									Acepto recibir la newsletter de Mar Morán y la
 								</span>
 							</label>
 							<button
@@ -532,7 +534,7 @@ const streamLinks = {
 				zarzuela, la canción española y el patrimonio lírico del siglo
 				XIX en España. En este álbum discográfico, la soprano Mar Morán
 				y el pianista Aurelio Viribay recuperan para el repertorio de la
-				canción de concierto dieciséis joyas vocales de salón y teatro
+				canción de concierto quince joyas vocales de salón y teatro
 				lírico español.
 			</p>
 			<h3>Intérpretes y Compositor</h3>
@@ -553,7 +555,7 @@ const streamLinks = {
 					y piano.
 				</li>
 			</ul>
-			<h3>Repertorio completo del disco «La Salerosa» (16 canciones)</h3>
+			<h3>Repertorio completo del disco «La Salerosa» (15 temas: 13 canciones y 2 romanzas)</h3>
 			<ol>
 				<li>
 					La Macarena — Cristóbal Oudrid (Mar Morán, Aurelio Viribay)
@@ -603,10 +605,6 @@ const streamLinks = {
 				</li>
 				<li>
 					Te acuerdas — Cristóbal Oudrid (Mar Morán, Aurelio Viribay)
-				</li>
-				<li>
-					El tres por ciento — Cristóbal Oudrid (Mar Morán, Aurelio
-					Viribay)
 				</li>
 			</ol>
 			<div lang="en">
@@ -827,7 +825,7 @@ const streamLinks = {
 				ctaLoading: "Activando...",
 				formSubtext:
 					'Recibe el aviso de salida de <strong class="font-medium text-[#FFFDF9]">«Soledad»</strong> el <span class="whitespace-nowrap">11 de diciembre</span> y descubre los secretos de esta <strong class="font-medium text-[#F7E6CA]/95">primera grabación mundial</strong>.',
-				rgpdPrefix: "Acepto recibir el aviso del estreno y la",
+				rgpdPrefix: "Acepto recibir la newsletter de Mar Morán y la",
 				rgpdLink: "Política de Privacidad",
 				footerContact: "Contacto:",
 				successBadge: "✦ Invitación activada para el estreno",
@@ -843,9 +841,9 @@ const streamLinks = {
 				privacyTitle: "Política de Privacidad",
 				privacyBody: `
 					<p><strong class="font-medium text-[#FFFDF9]">Responsable:</strong> Mar Morán (<a href="mailto:info@marmoransoprano.com" class="underline decoration-[#F29F38]/60 underline-offset-2 text-[#FFFDF9] hover:text-[#F29F38]">info@marmoransoprano.com</a>).</p>
-					<p><strong class="font-medium text-[#FFFDF9]">Finalidad:</strong> Gestionar tu suscripción a la lista de espera para enviarte el aviso de lanzamiento del single y álbum <em>«La Salerosa — Canciones Líricas de Cristóbal Oudrid»</em>, así como contenido exclusivo sobre esta primera grabación mundial.</p>
+					<p><strong class="font-medium text-[#FFFDF9]">Finalidad:</strong> Gestionar tu suscripción a la newsletter de Mar Morán para enviarte el aviso de lanzamiento del single y álbum <em>«La Salerosa — Canciones Líricas de Cristóbal Oudrid»</em>, contenido exclusivo sobre esta primera grabación mundial y noticias de sus conciertos y proyectos.</p>
 					<p><strong class="font-medium text-[#FFFDF9]">Legitimación:</strong> Consentimiento expreso del interesado (art. 6.1.a RGPD) otorgado al marcar la casilla de aceptación.</p>
-					<p><strong class="font-medium text-[#FFFDF9]">Conservación y destinatarios:</strong> Tus datos se conservarán únicamente durante la campaña de lanzamiento o hasta que solicites tu baja. No se cederán a terceros salvo obligación legal (almacenamiento seguro en Google Workspace).</p>
+					<p><strong class="font-medium text-[#FFFDF9]">Conservación y destinatarios:</strong> Tus datos se conservarán hasta que solicites tu baja (cada correo incluye un enlace para darte de baja). La newsletter se gestiona con Mailrelay, que actúa como encargado del tratamiento. No se cederán a terceros salvo obligación legal.</p>
 					<p><strong class="font-medium text-[#FFFDF9]">Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación y oposición en cualquier momento escribiendo a <a href="mailto:info@marmoransoprano.com" class="underline decoration-[#F29F38]/60 underline-offset-2 text-[#FFFDF9] hover:text-[#F29F38]">info@marmoransoprano.com</a>.</p>
 					<p class="text-[10px] text-[#F7E6CA]/55 pt-1 border-t border-[#F7E6CA]/15">Esta página no utiliza cookies publicitarias ni de seguimiento de terceros.</p>
 				`,
@@ -867,7 +865,7 @@ const streamLinks = {
 				ctaLoading: "Joining...",
 				formSubtext:
 					'Receive the release alert for <strong class="font-medium text-[#FFFDF9]">“Soledad”</strong> on <span class="whitespace-nowrap">December 11</span> and discover the secrets of this <strong class="font-medium text-[#F7E6CA]/95">world premiere recording</strong>.',
-				rgpdPrefix: "I agree to receive the premiere alert and the",
+				rgpdPrefix: "I agree to receive Mar Morán's newsletter and the",
 				rgpdLink: "Privacy Policy",
 				footerContact: "Contact:",
 				successBadge: "✦ Premiere invitation activated",
@@ -883,9 +881,9 @@ const streamLinks = {
 				privacyTitle: "Privacy Policy",
 				privacyBody: `
 					<p><strong class="font-medium text-[#FFFDF9]">Data Controller:</strong> Mar Morán (<a href="mailto:info@marmoransoprano.com" class="underline decoration-[#F29F38]/60 underline-offset-2 text-[#FFFDF9] hover:text-[#F29F38]">info@marmoransoprano.com</a>).</p>
-					<p><strong class="font-medium text-[#FFFDF9]">Purpose:</strong> To manage your subscription to the waiting list in order to send you the release alert for the single and album <em>“La Salerosa — Lyric Songs by Cristóbal Oudrid”</em>, as well as exclusive content about this world premiere recording.</p>
+					<p><strong class="font-medium text-[#FFFDF9]">Purpose:</strong> To manage your subscription to Mar Morán's newsletter in order to send you the release alert for the single and album <em>“La Salerosa — Lyric Songs by Cristóbal Oudrid”</em>, exclusive content about this world premiere recording and news about her concerts and projects.</p>
 					<p><strong class="font-medium text-[#FFFDF9]">Legal Basis:</strong> Express consent of the data subject (Art. 6.1.a GDPR) granted by checking the acceptance box.</p>
-					<p><strong class="font-medium text-[#FFFDF9]">Retention & Recipients:</strong> Your data will be kept only during the launch campaign or until you request removal. It will not be shared with third parties except by legal obligation (secure storage on Google Workspace).</p>
+					<p><strong class="font-medium text-[#FFFDF9]">Retention & Recipients:</strong> Your data will be kept until you unsubscribe (every email includes an unsubscribe link). The newsletter is managed with Mailrelay, acting as data processor. It will not be shared with third parties except by legal obligation.</p>
 					<p><strong class="font-medium text-[#FFFDF9]">Rights:</strong> You may exercise your rights of access, rectification, erasure, restriction, and objection at any time by writing to <a href="mailto:info@marmoransoprano.com" class="underline decoration-[#F29F38]/60 underline-offset-2 text-[#FFFDF9] hover:text-[#F29F38]">info@marmoransoprano.com</a>.</p>
 					<p class="text-[10px] text-[#F7E6CA]/55 pt-1 border-t border-[#F7E6CA]/15">This page does not use advertising or third-party tracking cookies.</p>
 				`,
@@ -1096,7 +1094,7 @@ const streamLinks = {
 					// localStorage no disponible
 				}
 
-				// Si es un bot o ya había registrado ese mismo correo, mostramos éxito sin ensuciar el Google Sheet
+				// Si es un bot o ya había registrado ese mismo correo, mostramos éxito sin enviar nada a Mailrelay
 				if (isBot || alreadyRegistered) {
 					stateForm.classList.add("hidden");
 					stateSuccess.classList.remove("hidden");
@@ -1110,50 +1108,20 @@ const streamLinks = {
 						translations[currentLang].ctaLoading;
 				}
 
-				const payload = {
-					email,
-					single: "Soledad",
-					artist: "Mar Morán",
-					createdAt: new Date().toISOString(),
-					website: honeypot?.value || "",
-					elapsedMs: String(elapsedMs),
-				};
-
-				const directWebhook = vipForm.dataset.endpoint;
-				let sent = false;
-
-				// 1. Intentar vía Serverless Function de Vercel (/lasalerosa/api/subscribe) para evitar bloqueos CORS
+				// Alta en Mailrelay (la misma lista que la web principal). Mailrelay no devuelve CORS:
+				// con «no-cors» el alta se registra aunque no podamos leer la respuesta.
+				const mailrelay = new FormData();
+				mailrelay.append("anotheremail", "");
+				mailrelay.append("subscriber[email]", email);
+				mailrelay.append("subscriber[subscribed_with_acceptance]", "1");
 				try {
-					const res = await fetch("/lasalerosa/api/subscribe", {
+					await fetch(vipForm.dataset.endpoint || vipForm.action, {
 						method: "POST",
-						headers: {
-							"Content-Type": "application/json",
-							Accept: "application/json",
-						},
-						body: JSON.stringify(payload),
+						mode: "no-cors",
+						body: mailrelay,
 					});
-					if (res.ok) {
-						sent = true;
-					}
 				} catch {
-					// En local (astro dev) pasamos al webhook directo
-				}
-
-				// 2. Fallback directo al Webhook (útil en astro dev local o plataformas estáticas)
-				if (!sent && directWebhook) {
-					try {
-						await fetch(directWebhook, {
-							method: "POST",
-							mode: "no-cors",
-							headers: {
-								"Content-Type":
-									"application/x-www-form-urlencoded;charset=UTF-8",
-							},
-							body: new URLSearchParams(payload).toString(),
-						});
-					} catch {
-						// Fallback silencioso para no bloquear la experiencia visual
-					}
+					// Fallback silencioso para no bloquear la experiencia visual
 				}
 
 				try {
@@ -1370,7 +1338,7 @@ const streamLinks = {
 			}
 		}
 
-		// 2. Constelación de las 16 Canciones del Disco: aparecen poco a poco con pausas limpias entre ellas
+		// 2. Constelación de los 15 temas del Disco: aparecen poco a poco con pausas limpias entre ellas
 		const songContainer = document.getElementById(
 			"song-constellation",
 		) as HTMLDivElement | null;
@@ -1391,7 +1359,6 @@ const streamLinks = {
 				"El mareíto",
 				"Me acuerdo",
 				"Te acuerdas",
-				"El tres por ciento",
 			];
 
 			const desktopZones = [
