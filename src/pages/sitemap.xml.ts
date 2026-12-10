@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>${siteUrl}</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
