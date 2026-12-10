@@ -9,20 +9,21 @@ import IconAmazonMusic from "../components/icons/IconAmazonMusic.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-// Enlaces de streaming oficiales (reemplazables por variables de entorno o enlaces directos)
+// Enlaces de streaming oficiales del single «Soledad» (reemplazables por variables de entorno o enlaces directos)
 const streamLinks = {
 	spotify:
 		import.meta.env.PUBLIC_SPOTIFY_URL ||
-		"https://open.spotify.com/track/6vzVsiJX3A8hWGPp65tHg5",
+		"https://open.spotify.com/track/20hmJoNcYDmd3Y0RjTyREB",
 	apple:
 		import.meta.env.PUBLIC_APPLE_MUSIC_URL ||
-		"https://music.apple.com/es/song/la-salerosa-canci%C3%B3n-espa%C3%B1ola/6823224604",
+		"https://music.apple.com/es/album/soledad-bolero/6823244464?i=6823244468",
 	youtube:
 		import.meta.env.PUBLIC_YOUTUBE_MUSIC_URL ||
-		"https://www.youtube.com/watch?v=fi9n3n_liFk",
+		"https://www.youtube.com/watch?v=kUyPsEXSTcQ",
 	amazon:
 		import.meta.env.PUBLIC_AMAZON_MUSIC_URL ||
-		"https://music.amazon.es/albums/B0HN4Z8V87",
+		// Pendiente: Amazon aún no indexa «Soledad»; enlace de búsqueda provisional
+		"https://music.amazon.es/search/Soledad%20Bolero%20Mar%20Mor%C3%A1n",
 };
 ---
 

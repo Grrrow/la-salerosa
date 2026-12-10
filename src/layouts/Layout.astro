@@ -159,7 +159,19 @@ const jsonLd = {
 										name: 'La Salerosa — Adelanto oficial (Mar Morán & Aurelio Viribay)',
 									},
 								}
-							: {}),
+							: trackName === 'Soledad'
+								? {
+										sameAs: [
+											'https://open.spotify.com/track/20hmJoNcYDmd3Y0RjTyREB',
+											'https://music.apple.com/es/album/soledad-bolero/6823244464?i=6823244468',
+											'https://www.youtube.com/watch?v=kUyPsEXSTcQ',
+											'https://tidal.com/album/570152733',
+											'https://www.deezer.com/album/1122385702',
+											'https://www.qobuz.com/es-es/album/soledad-bolero-mar-moran-aurelio-viribay/q5l7oey01is4h',
+											'https://www.kkbox.com/tw/tc/song/4koogJlvWkaL-yNxYQ',
+										],
+									}
+								: {}),
 					},
 				})),
 			},
