@@ -6,6 +6,7 @@ import IconSpotify from "../components/icons/IconSpotify.astro";
 import IconAppleMusic from "../components/icons/IconAppleMusic.astro";
 import IconYouTubeMusic from "../components/icons/IconYouTubeMusic.astro";
 import IconAmazonMusic from "../components/icons/IconAmazonMusic.astro";
+import DiscoSections from "../components/DiscoSections.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -28,11 +29,13 @@ const streamLinks = {
 ---
 
 <Layout>
+	<div class="relative w-full bg-[#160402]">
 	<div
+		id="inicio"
 		class="relative flex flex-col justify-between w-full h-dvh overflow-hidden bg-[#160402]"
 	>
 		<!-- CAPA 0: Imagen de Fondo Responsiva (9:16 dedicada en móvil + 16:9 centrada en desktop) -->
-		<div class="fixed inset-0 z-0 bg-[#160402] overflow-hidden">
+		<div class="absolute inset-0 z-0 bg-[#160402] overflow-hidden">
 			<picture class="block w-full h-full">
 				<source
 					media="(max-width: 639px)"
@@ -68,7 +71,7 @@ const streamLinks = {
 
 		<!-- Overlays de lectura, Ondas Armónicas Interactivas y Constelación de Canciones (Capa z-10, pointer-events-none) -->
 		<div
-			class="fixed inset-0 z-10 pointer-events-none overflow-hidden"
+			class="absolute inset-0 z-10 pointer-events-none overflow-hidden"
 			aria-hidden="true"
 		>
 			<!-- Tinte cálido general muy sutil -->
@@ -253,7 +256,7 @@ const streamLinks = {
 
 		<!-- Sello Oficial del Disco en Desktop: sobre los pliegues inferiores izquierdos del vestido (como en la portada física) -->
 		<div
-			class="hidden sm:block fixed bottom-8 left-8 md:bottom-10 md:left-12 z-20 pointer-events-none animate-fade-up-3"
+			class="hidden sm:block absolute bottom-8 left-8 md:bottom-10 md:left-12 z-20 pointer-events-none animate-fade-up-3"
 		>
 			<LogoWorldPremiere class="w-28 md:w-32 lg:w-36 h-auto opacity-95" />
 		</div>
@@ -262,114 +265,63 @@ const streamLinks = {
 		<main
 			class="relative z-20 mt-auto w-full max-w-xl mx-auto px-4 sm:px-6 pb-2 sm:pb-3.5 text-center flex flex-col items-center"
 		>
-			<!-- 1. Bloque de Cuenta Atrás del álbum completo «La Salerosa» (15 de enero de 2027, 12:00, Teatro de la Zarzuela) -->
-			<div
-				id="countdown-container"
-				class="flex flex-col items-center mb-2.5 sm:mb-3 animate-fade-up-3"
-			>
-				<!-- Etiqueta editorial integrada con filetes de luz que explica qué mide la cuenta atrás -->
-				<div
-					class="flex items-center justify-center gap-2 sm:gap-3 mb-1.5 sm:mb-1 w-full"
-				>
+			<!-- 1. Llamada a la acción del álbum ya publicado: escuchar y conciertos -->
+			<div class="flex flex-col items-center mb-3 sm:mb-4 animate-fade-up-3">
+				<div class="flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4 w-full">
+					<span class="w-5 sm:w-10 h-px shrink-0 bg-gradient-to-r from-transparent to-[#F29F38]/70" aria-hidden="true"></span>
 					<span
-						class="w-5 sm:w-10 h-px shrink-0 bg-gradient-to-r from-transparent to-[#F29F38]/70"
-						aria-hidden="true"></span>
-					<span
-						data-i18n="countdownBadge"
+						data-i18n="heroBadge"
 						class="font-['Montserrat'] font-medium text-[10.5px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.28em] uppercase text-[#F29F38] drop-shadow-[0_0_8px_rgba(242,159,56,0.65)] pl-[0.16em] sm:pl-[0.28em] whitespace-nowrap"
 					>
-						Álbum · 15 de enero · Teatro de la Zarzuela
+						Primera grabación mundial · 15 canciones
 					</span>
-					<span
-						class="w-5 sm:w-10 h-px shrink-0 bg-gradient-to-l from-transparent to-[#F29F38]/70"
-						aria-hidden="true"></span>
+					<span class="w-5 sm:w-10 h-px shrink-0 bg-gradient-to-l from-transparent to-[#F29F38]/70" aria-hidden="true"></span>
 				</div>
-
-				<div
-					aria-label="Cuenta atrás para la presentación del álbum completo La Salerosa en el Teatro de la Zarzuela, el 15 de enero de 2027 a las 12:00"
-					class="flex items-center justify-center gap-3.5 sm:gap-5 md:gap-5.5"
-				>
-					<div
-						class="flex flex-col items-center min-w-[56px] sm:min-w-[62px] md:min-w-[66px]"
+				<div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 animate-fade-up-4">
+					<a
+						href="#escuchar"
+						data-i18n="heroListen"
+						class="neon-cta rounded-full px-7 sm:px-9 py-3 sm:py-3.5 bg-gradient-to-r from-[#F29F38] via-[#ffae42] to-[#e08922] hover:from-[#ffc066] hover:to-[#F29F38] text-[#160402] font-['Montserrat'] font-semibold text-[11px] sm:text-xs md:text-[13px] tracking-[0.14em] sm:tracking-[0.16em] uppercase whitespace-nowrap transition-all"
 					>
-						<span
-							id="cd-days"
-							class="neon-subtitle font-['Cinzel'] text-[34px] sm:text-[30px] md:text-[34px] text-[#FFFDF9] tracking-[0.06em] leading-none tabular-nums"
-							>35</span
-						>
-						<span
-							data-i18n="unitDays"
-							class="font-['Montserrat'] text-[9.5px] sm:text-[8.5px] tracking-[0.26em] sm:tracking-[0.28em] uppercase text-[#D4A383] mt-1 pl-[0.26em] sm:pl-[0.28em]"
-							>Días</span
-						>
-					</div>
-
-					<span
-						class="font-['Cinzel'] text-xl sm:text-[20px] md:text-xl text-[#F29F38]/70 -mt-3.5 sm:-mt-2.5 select-none"
-						>:</span
+						Escuchar el disco
+					</a>
+					<a
+						href="#conciertos"
+						data-i18n="heroConcerts"
+						class="neon-pill rounded-full px-7 sm:px-9 py-3 sm:py-3.5 bg-[#160402]/70 backdrop-blur-md border border-[#F29F38]/45 hover:border-[#F29F38] text-[#F7E6CA] hover:text-[#FFFDF9] font-['Montserrat'] font-medium text-[11px] sm:text-xs md:text-[13px] tracking-[0.14em] sm:tracking-[0.16em] uppercase whitespace-nowrap transition-all"
 					>
-
-					<div
-						class="flex flex-col items-center min-w-[56px] sm:min-w-[62px] md:min-w-[66px]"
-					>
-						<span
-							id="cd-hours"
-							class="neon-subtitle font-['Cinzel'] text-[34px] sm:text-[30px] md:text-[34px] text-[#FFFDF9] tracking-[0.06em] leading-none tabular-nums"
-							>00</span
-						>
-						<span
-							data-i18n="unitHours"
-							class="font-['Montserrat'] text-[9.5px] sm:text-[8.5px] tracking-[0.26em] sm:tracking-[0.28em] uppercase text-[#D4A383] mt-1 pl-[0.26em] sm:pl-[0.28em]"
-							>Horas</span
-						>
-					</div>
-
-					<span
-						class="font-['Cinzel'] text-xl sm:text-[20px] md:text-xl text-[#F29F38]/70 -mt-3.5 sm:-mt-2.5 select-none"
-						>:</span
-					>
-
-					<div
-						class="flex flex-col items-center min-w-[56px] sm:min-w-[62px] md:min-w-[66px]"
-					>
-						<span
-							id="cd-mins"
-							class="neon-subtitle font-['Cinzel'] text-[34px] sm:text-[30px] md:text-[34px] text-[#FFFDF9] tracking-[0.06em] leading-none tabular-nums"
-							>00</span
-						>
-						<span
-							data-i18n="unitMins"
-							class="font-['Montserrat'] text-[9.5px] sm:text-[8.5px] tracking-[0.26em] sm:tracking-[0.28em] uppercase text-[#D4A383] mt-1 pl-[0.26em] sm:pl-[0.28em]"
-							>Min</span
-						>
-					</div>
-
-					<span
-						class="font-['Cinzel'] text-xl sm:text-[20px] md:text-xl text-[#F29F38]/70 -mt-3.5 sm:-mt-2.5 select-none"
-						>:</span
-					>
-
-					<div
-						class="flex flex-col items-center min-w-[56px] sm:min-w-[62px] md:min-w-[66px]"
-					>
-						<span
-							id="cd-secs"
-							class="neon-subtitle font-['Cinzel'] text-[34px] sm:text-[30px] md:text-[34px] text-[#F29F38] tracking-[0.06em] leading-none tabular-nums"
-							>00</span
-						>
-						<span
-							data-i18n="unitSecs"
-							class="font-['Montserrat'] text-[9.5px] sm:text-[8.5px] tracking-[0.26em] sm:tracking-[0.28em] uppercase text-[#D4A383] mt-1 pl-[0.26em] sm:pl-[0.28em]"
-							>Seg</span
-						>
-					</div>
+						Conciertos 2027
+					</a>
 				</div>
 			</div>
+		</main>
 
+		<!-- CAPA 3: Footer minimalista con Copyright y Contacto -->
+		<footer
+			class="relative z-20 w-full px-4 pb-2.5 sm:pb-3.5 text-center font-['Montserrat'] font-light text-[9.5px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.18em] uppercase text-[#F7E6CA]/45 animate-fade-up-4"
+		>
+			<span>© 2026 Mar Morán</span>
+			<span class="mx-1.5 text-[#F29F38]/40" aria-hidden="true">·</span>
+			<span data-i18n="footerContact">Contacto:</span>
+			<a
+				href="mailto:info@marmoransoprano.com"
+				class="text-[#F7E6CA]/65 hover:text-[#F29F38] transition-colors lowercase tracking-[0.1em] ml-0.5 select-text"
+				>info@marmoransoprano.com</a
+			>
+		</footer>
+	</div>
+
+	<DiscoSections />
+
+	<!-- NEWSLETTER (formulario que antes estaba en la portada) -->
+	<section id="newsletter" class="relative z-30 bg-[#160402] border-t border-[#F29F38]/15 px-4 py-24 sm:py-32 text-center">
+		<p data-i18n="nlKick" class="font-['Montserrat'] font-medium text-xs tracking-[0.3em] uppercase text-[#F29F38] mb-5">Newsletter</p>
+		<h2 data-i18n="nlTitle" class="font-['Cinzel'] text-[clamp(32px,4.6vw,66px)] leading-none text-[#FFFDF9] mb-10">Recibe las novedades del disco</h2>
+		<div class="max-w-lg mx-auto">
 			<!-- 3. Bloque de Llamada a la Acción para el lanzamiento del álbum completo -->
 			<div
 				id="countdown-form-block"
-				class="w-full max-w-lg mx-auto animate-fade-up-4"
+				class="w-full max-w-lg mx-auto "
 			>
 				<!-- ESTADO 1: Cápsula integrada minimalista (#state-form) -->
 				<div id="state-form">
@@ -407,7 +359,7 @@ const streamLinks = {
 								data-i18n="ctaSubmit"
 								class="neon-cta rounded-full px-4 sm:px-7 py-2.5 sm:py-3 bg-gradient-to-r from-[#F29F38] via-[#ffae42] to-[#e08922] hover:from-[#ffc066] hover:to-[#F29F38] text-[#160402] font-['Montserrat'] font-semibold text-[10.5px] sm:text-xs md:text-[13px] tracking-[0.11em] sm:tracking-[0.16em] uppercase whitespace-nowrap transition-all cursor-pointer"
 							>
-								Avisadme del álbum
+								Suscribirme
 							</button>
 						</div>
 
@@ -415,17 +367,7 @@ const streamLinks = {
 							data-i18n-html="formSubtext"
 							class="font-['Montserrat'] font-light text-[11.5px] sm:text-sm text-[#F7E6CA]/75 tracking-wide mt-2 sm:mt-2.5 leading-relaxed text-balance"
 						>
-							<strong class="font-medium text-[#FFFDF9]"
-								>«Soledad»</strong
-							> ya suena. Apúntate y recibirás una <strong
-								class="font-medium text-[#FFFDF9]"
-								>invitación para la presentación</strong
-							> del álbum en el <strong
-								class="font-medium text-[#F7E6CA]/95"
-								>Teatro de la Zarzuela</strong
-							> el <span class="whitespace-nowrap"
-								>15 de enero</span
-							>.
+							Las cartas de Mar con cada novedad del disco y los próximos conciertos.
 						</p>
 
 						<!-- Consentimiento RGPD minimalista con checkbox joya/editorial a medida -->
@@ -492,7 +434,7 @@ const streamLinks = {
 							data-i18n="successBadge"
 							class="neon-subtitle font-['Montserrat'] font-light text-[11px] sm:text-xs text-[#FFFDF9] tracking-[0.22em] sm:tracking-[0.24em] uppercase whitespace-nowrap"
 						>
-							✦ Invitación para la Zarzuela activada
+							✦ Suscripción confirmada
 						</p>
 						<span
 							class="w-6 h-px bg-gradient-to-l from-transparent to-[#F29F38]/70"
@@ -508,21 +450,18 @@ const streamLinks = {
 					</button>
 				</div>
 			</div>
-		</main>
+		
+		</div>
+	</section>
 
-		<!-- CAPA 3: Footer minimalista con Copyright y Contacto -->
-		<footer
-			class="relative z-20 w-full px-4 pb-2.5 sm:pb-3.5 text-center font-['Montserrat'] font-light text-[9.5px] sm:text-[11px] tracking-[0.16em] sm:tracking-[0.18em] uppercase text-[#F7E6CA]/45 animate-fade-up-4"
-		>
-			<span>© 2026 Mar Morán</span>
-			<span class="mx-1.5 text-[#F29F38]/40" aria-hidden="true">·</span>
-			<span data-i18n="footerContact">Contacto:</span>
-			<a
-				href="mailto:info@marmoransoprano.com"
-				class="text-[#F7E6CA]/65 hover:text-[#F29F38] transition-colors lowercase tracking-[0.1em] ml-0.5 select-text"
-				>info@marmoransoprano.com</a
-			>
-		</footer>
+	<footer class="relative z-30 bg-[#160402] border-t border-[#F7E6CA]/10 px-4 py-10 text-center font-['Montserrat'] font-light text-[11px] tracking-[0.18em] uppercase text-[#F7E6CA]/50">
+		<span>© 2027 Mar Morán</span>
+		<span class="mx-1.5 text-[#F29F38]/40" aria-hidden="true">·</span>
+		<a href="https://www.marmoransoprano.com" class="hover:text-[#F29F38] transition-colors">marmoransoprano.com</a>
+		<span class="mx-1.5 text-[#F29F38]/40" aria-hidden="true">·</span>
+		<a href="mailto:info@marmoransoprano.com" class="lowercase tracking-[0.1em] hover:text-[#F29F38] transition-colors">info@marmoransoprano.com</a>
+	</footer>
+
 
 		<!-- Contenido semántico y repertorio completo indexable para buscadores (SEO) y lectores de pantalla -->
 		<article class="sr-only">
@@ -822,19 +761,24 @@ const streamLinks = {
 				creditsSongs: "CANCIONES LÍRICAS DE CRISTÓBAL OUDRID",
 				creditsPiano: "AURELIO VIRIBAY · PIANO",
 				countdownBadge: "Álbum · 15 de enero · Teatro de la Zarzuela",
+				heroBadge: "Primera grabación mundial · 15 canciones",
+				heroListen: "Escuchar el disco",
+				heroConcerts: "Conciertos 2027",
+				nlKick: "Newsletter",
+				nlTitle: "Recibe las novedades del disco",
 				unitDays: "Días",
 				unitHours: "Horas",
 				unitMins: "Min",
 				unitSecs: "Seg",
 				emailPlaceholder: "Tu correo electrónico",
-				ctaSubmit: "Avisadme del álbum",
+				ctaSubmit: "Suscribirme",
 				ctaLoading: "Activando...",
 				formSubtext:
-					'<strong class="font-medium text-[#FFFDF9]">«Soledad»</strong> ya suena. Apúntate y recibirás una <strong class="font-medium text-[#FFFDF9]">invitación para la presentación</strong> del álbum en el <strong class="font-medium text-[#F7E6CA]/95">Teatro de la Zarzuela</strong> el <span class="whitespace-nowrap">15 de enero</span>.',
+					'Las cartas de Mar con cada novedad del disco y los próximos conciertos.',
 				rgpdPrefix: "Acepto recibir la newsletter de Mar Morán y la",
 				rgpdLink: "Política de Privacidad",
 				footerContact: "Contacto:",
-				successBadge: "✦ Invitación para la Zarzuela activada",
+				successBadge: "✦ Suscripción confirmada",
 				reopenLetter: "Leer carta de Mar Morán",
 				welcomeBadge: "Invitación confirmada · 15 Ene",
 				welcomeTitle: "Gracias por estar al otro lado",
@@ -862,19 +806,24 @@ const streamLinks = {
 				creditsSongs: "LYRIC SONGS BY CRISTÓBAL OUDRID",
 				creditsPiano: "AURELIO VIRIBAY · PIANO",
 				countdownBadge: "Album · Jan 15 · Teatro de la Zarzuela",
+				heroBadge: "World premiere recording · 15 songs",
+				heroListen: "Listen to the album",
+				heroConcerts: "Concerts 2027",
+				nlKick: "Newsletter",
+				nlTitle: "Get the album news",
 				unitDays: "Days",
 				unitHours: "Hours",
 				unitMins: "Min",
 				unitSecs: "Sec",
 				emailPlaceholder: "Your email address",
-				ctaSubmit: "Notify me",
+				ctaSubmit: "Subscribe",
 				ctaLoading: "Joining...",
 				formSubtext:
-					'<strong class="font-medium text-[#FFFDF9]">“Soledad”</strong> is out now. Sign up and you will receive an <strong class="font-medium text-[#FFFDF9]">invitation to the album presentation</strong> at the <strong class="font-medium text-[#F7E6CA]/95">Teatro de la Zarzuela</strong> on <span class="whitespace-nowrap">January 15</span>.',
+					"Mar's letters with every album update and upcoming concerts.",
 				rgpdPrefix: "I agree to receive Mar Morán's newsletter and the",
 				rgpdLink: "Privacy Policy",
 				footerContact: "Contact:",
-				successBadge: "✦ Zarzuela invitation activated",
+				successBadge: "✦ Subscription confirmed",
 				reopenLetter: "Read Mar Morán's letter",
 				welcomeBadge: "Invitation confirmed · Jan 15",
 				welcomeTitle: "Thank you for being on the other side",
@@ -968,6 +917,19 @@ const streamLinks = {
 						el.innerHTML = t[key];
 					}
 				});
+
+			// Textos de las secciones del disco: data-en lleva la versión inglesa
+			document
+				.querySelectorAll<HTMLElement>("[data-en]")
+				.forEach((el) => {
+					if (el.dataset.es === undefined)
+						el.dataset.es = (el.textContent || "").trim();
+					el.textContent =
+						lang === "en" ? el.dataset.en || "" : el.dataset.es;
+				});
+			document.dispatchEvent(
+				new CustomEvent("salerosa:lang", { detail: lang }),
+			);
 
 			if (emailInputEl) {
 				emailInputEl.placeholder = t.emailPlaceholder;
