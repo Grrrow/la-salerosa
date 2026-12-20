@@ -1177,9 +1177,18 @@ const streamLinks = {
 			buildLineGradients();
 			window.addEventListener("resize", buildLineGradients);
 
+			// La animación de ondas solo se dibuja mientras la portada está en pantalla
+			let heroOnScreen = true;
+			const heroEl = document.getElementById("inicio");
+			if (heroEl) {
+				new IntersectionObserver((es) => {
+					heroOnScreen = es[0].isIntersecting;
+				}).observe(heroEl);
+			}
+
 			const render = (now: number) => {
 				if (!ctx) return;
-				if (document.hidden) {
+				if (document.hidden || !heroOnScreen) {
 					requestAnimationFrame(render);
 					return;
 				}

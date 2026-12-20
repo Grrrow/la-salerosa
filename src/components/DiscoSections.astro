@@ -247,7 +247,7 @@ const booklet = [
 	.disco a:focus-visible,.disco button:focus-visible{outline:2px solid var(--ambar);outline-offset:3px}
 
 	/* nav */
-	#dnav{position:sticky;top:0;z-index:40;background:rgba(22,4,2,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(242,159,56,.12);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+	#dnav{position:sticky;top:0;z-index:40;background:rgba(22,4,2,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(242,159,56,.12);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 	#dnav.off{transform:translateY(-100%)}
 	#dnav .wrap{display:flex;align-items:center;gap:28px;height:60px}
 	#dnav .brand{flex:none}#dnav .brand img{height:22px;width:auto;display:block}
@@ -618,7 +618,7 @@ const booklet = [
 			cs.style.transform = `translateX(${-cdOut * (mob() ? 8 : 14)}%) rotate(${-cdOut * 3}deg)`;
 			const t = oud.getBoundingClientRect(),
 				p = clamp(-t.top / (t.height - H));
-			rail.style.transform = `translateX(${-p * (rail.scrollWidth - innerWidth + 80)}px)`;
+			if (t.bottom > 0 && t.top < H) rail.style.transform = `translateX(${-p * (rail.scrollWidth - innerWidth + 80)}px)`;
 			bar2.style.transform = `scaleX(${p})`;
 			yr.textContent = years[Math.min(years.length - 1, Math.round(p * (years.length - 1)))];
 			const b = book.getBoundingClientRect(),
@@ -651,7 +651,16 @@ const booklet = [
 
 	/* Bucle continuo: marquesina que acelera con el scroll y giro de la galleta */
 	if (!RM) {
+		// Solo se anima lo que está en pantalla
+		const vis = new Map<Element, boolean>();
+		const visIO = new IntersectionObserver((es) => es.forEach((e) => vis.set(e.target, e.isIntersecting)));
+		const marq = document.querySelector(".disco .marq")!;
+		[marq, lis].forEach((el) => visIO.observe(el));
 		const loop = () => {
+			if (!vis.get(marq) && !vis.get(lis)) {
+				requestAnimationFrame(loop);
+				return;
+			}
 			vel *= 0.92;
 			mx -= 0.6 + Math.abs(vel) * 0.08;
 			const w = m1.scrollWidth / 2;
