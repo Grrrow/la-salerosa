@@ -20,8 +20,6 @@ export const tracks = [
 	{ t: "Fugaz ventura", es: "Romanza · «El estudiante de Salamanca»", en: "Romanza · «El estudiante de Salamanca»", by: "Luis Rivera", zarzuela: true },
 ];
 
-export const songs = tracks.map((x) => x.t);
-
 // Spotify: cuando el álbum tenga ID, ponerlo en PUBLIC_SPOTIFY_ALBUM_ID.
 // Mientras tanto se muestra el single «Soledad».
 export const spotifyEmbed = import.meta.env.PUBLIC_SPOTIFY_ALBUM_ID
@@ -45,36 +43,17 @@ export const concerts = [
 	{ date: "2027-02-19", es: "19 feb", en: "Feb 19", venue: "Mérida", placeEs: "Extremadura", placeEn: "Extremadura", url: "" },
 	{ date: "2027-02-26", es: "26 feb", en: "Feb 26", venue: "Badajoz", placeEs: "Extremadura", placeEn: "Extremadura", url: "" },
 	{ date: "2027-02-27", es: "27 feb", en: "Feb 27", venue: "Zafra", placeEs: "Extremadura", placeEn: "Extremadura", url: "" },
-	{ date: "2027-04-22", es: "22 abr", en: "Apr 22", venue: "Teatro Colón", placeEs: "Salón Dorado", placeEn: "Salón Dorado", url: "" },
+	{ date: "2027-04-22", es: "22 abr", en: "Apr 22", venue: "Teatro Colón", placeEs: "Buenos Aires · Salón Dorado", placeEn: "Buenos Aires · Salón Dorado", url: "" },
 	{ date: "2027-10", es: "Oct", en: "Oct", venue: "Ambigú · Teatro de la Zarzuela", placeEs: "Madrid · Fecha por anunciar", placeEn: "Madrid · Date TBA", url: "", tba: true },
 	{ date: "2027-11-06", es: "6 nov", en: "Nov 6", venue: "Montijo", placeEs: "Extremadura", placeEn: "Extremadura", url: "" },
 ];
 
 // Línea de tiempo de Oudrid (datos del libreto: notas de José Prieto Marugán)
 export const timeline = [
-	{ year: "1825", es: "Nace en Badajoz Cristóbal Oudrid Segura.", en: "Cristóbal Oudrid Segura is born in Badajoz." },
-	{ year: "1856", es: "Se inaugura el Teatro de la Zarzuela, levantado por la Sociedad Lírica Española de la que formó parte con Barbieri, Gaztambide, Hernando e Inzenga.", en: "The Teatro de la Zarzuela opens, built by the Sociedad Lírica Española, which he formed with Barbieri, Gaztambide, Hernando and Inzenga." },
-	{ year: "1862", es: "Ojos negros y ojos azules, nueva jota estudiantina para el Carnaval.", en: "Ojos negros y ojos azules, a new student jota for the Carnival." },
-	{ year: "1875", es: "El mareíto, premiado en la Exposición de París.", en: "El mareíto wins a prize at the Paris Exhibition." },
-	{ year: "1877", es: "Muere en Madrid, tras dirigir las orquestas del Teatro de la Zarzuela y del Teatro Real.", en: "Dies in Madrid, having conducted the orchestras of the Teatro de la Zarzuela and the Teatro Real." },
-	{ year: "2025", es: "Bicentenario de su nacimiento.", en: "Bicentenary of his birth." },
-	{ year: "2027", es: "150 años de su muerte. Sus canciones vuelven a sonar en este disco.", en: "150 years since his death. His songs are heard again on this album." },
-];
-
-// Cifras de su obra (libreto, José Prieto Marugán)
-export const figures = [
-	{ n: 100, pre: "≈", es: "zarzuelas", en: "zarzuelas" },
-	{ n: 153, pre: "", es: "romanzas", en: "romanzas" },
-	{ n: 50, pre: "", es: "canciones", en: "songs" },
-	{ n: 50, pre: "", es: "bailes", en: "dances" },
-];
-
-// Discografía de Mar Morán con Aurelio Viribay (libreto)
-export const discography = [
-	{ t: "Luna clara", by: "Jesús García Leoz", label: "Odradek Records" },
-	{ t: "Luna muerta", by: "Manuel Palau", label: "Cezanne Producciones" },
-	{ t: "Mientras se borra el mundo", by: "Borja Mariño", label: "Cezanne Producciones" },
-	{ t: "La Salerosa", by: "Cristóbal Oudrid", label: "2027" },
+	{ year: "1825", es: "Nace en Badajoz", en: "Born in Badajoz" },
+	{ year: "1856", es: "Se inaugura el Teatro de la Zarzuela, que ayudó a crear", en: "The Teatro de la Zarzuela, which he helped to found, opens" },
+	{ year: "1877", es: "Muere en Madrid", en: "Dies in Madrid" },
+	{ year: "2027", es: "150 años después, sus canciones vuelven a sonar", en: "150 years on, his songs are heard again" },
 ];
 
 // Colaboradores (créditos del libreto)
