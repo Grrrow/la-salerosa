@@ -30,8 +30,18 @@ export const spotify = {
 		: "https://open.spotify.com/embed/track/20hmJoNcYDmd3Y0RjTyREB",
 };
 
-// Vídeo que se abre desde la foto del estudio (public/video)
-export const video = { src: "/video/soledad-estudio.mp4" };
+// Vídeos. PROVISIONALES: montajes con fotos de la grabación mientras no están los definitivos.
+// Al recibirlos: cambiar src y poster (o youtube) y pasar provisional a false; así desaparece la etiqueta de la web.
+// Con youtube (solo el ID) el vídeo se carga desde youtube-nocookie.com al pulsar: añadir entonces YouTube al texto de cookies de i18n.ts.
+// loop es el fragmento corto que se mueve solo y sin sonido tras la portada.
+export const teaser = {
+	loop: "/video/provisional-teaser.mp4",
+	src: "/video/provisional-teaser.mp4",
+	poster: "/video/provisional-teaser.webp",
+	youtube: "",
+	provisional: true,
+};
+export const makingOf = { src: "/video/provisional-making-of.mp4", youtube: "", provisional: true };
 
 // Críticas: solo citas reales, con autor, medio y enlace
 export const press = [
