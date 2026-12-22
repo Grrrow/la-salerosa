@@ -262,7 +262,7 @@ const jsonLd = {
 		<link rel="alternate" hreflang="en" href={urlEn} />
 		<link rel="alternate" hreflang="x-default" href={urlEs} />
 		{/* Los enlaces antiguos con ?lang=en llevan ahora a la página en inglés */}
-		{lang === 'es' && <script is:inline define:vars={{ en: `${base}/en/` }}>if (new URLSearchParams(location.search).get('lang') === 'en') location.replace(en + location.hash);</script>}
+		{lang === 'es' && <script is:inline define:vars={{ en: `${base}/en` }}>if (new URLSearchParams(location.search).get('lang') === 'en') location.replace(en + location.hash);</script>}
 
 		<!-- Preload LCP Hero Image en WebP ligero para máxima puntuación en Core Web Vitals -->
 		<link
