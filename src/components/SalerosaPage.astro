@@ -7,6 +7,7 @@ import IconAppleMusic from "./icons/IconAppleMusic.astro";
 import IconYouTubeMusic from "./icons/IconYouTubeMusic.astro";
 import IconAmazonMusic from "./icons/IconAmazonMusic.astro";
 import DiscoSections from "./DiscoSections.astro";
+import { scoreShop } from "../data/disco";
 import { translations, type Lang } from "../data/i18n";
 
 interface Props {
@@ -263,7 +264,7 @@ const streamLinks = {
 					<span class="w-5 sm:w-10 h-px shrink-0 bg-gradient-to-r from-transparent to-[#F29F38]/70" aria-hidden="true"></span>
 					<span
 						class="font-['Montserrat'] font-medium text-[10.5px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.28em] uppercase text-[#F29F38] drop-shadow-[0_0_8px_rgba(242,159,56,0.65)] pl-[0.16em] sm:pl-[0.28em] whitespace-nowrap"
-					>{t.heroBadge}<span class="hidden sm:inline">{` · ${t.heroCount}`}</span></span>
+					>{t.heroBadge}</span>
 					<span class="w-5 sm:w-10 h-px shrink-0 bg-gradient-to-l from-transparent to-[#F29F38]/70" aria-hidden="true"></span>
 				</div>
 				<div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 animate-fade-up-4">
@@ -401,9 +402,31 @@ const streamLinks = {
 			</div>
 		
 		</div>
+		<!-- Disco firmado (se pide por correo, sin pago en la web) y libro de las canciones -->
+		<div class="max-w-[1080px] mx-auto mt-20 sm:mt-28 pt-14 sm:pt-20 border-t border-[#F7E6CA]/15 grid md:grid-cols-2 gap-14 md:gap-16 text-left font-['Montserrat'] text-[#F7E6CA]/80">
+			<div class="flex gap-5 sm:gap-8 items-start" id="disco-firmado">
+				<img src={`${base}/images/disco/cover-700.webp`} alt="" loading="lazy" width="700" height="700" class="w-28 sm:w-44 h-auto shrink-0" />
+				<div class="min-w-0">
+					<h3 class="font-medium text-xl sm:text-2xl text-[#FFFDF9]">{t.cdTitle}</h3>
+					<p class="mt-2 font-light text-base leading-relaxed text-[#F7E6CA]">{t.cdText}</p>
+					<a href={`mailto:info@marmoransoprano.com?subject=${encodeURIComponent(t.cdSubject)}&body=${encodeURIComponent(t.cdBody.replace(/\n/g, "\r\n"))}`} class="inline-block mt-4 py-2 font-medium text-base text-[#F29F38] underline underline-offset-[7px] decoration-1">{t.cdCta}</a>
+					<p class="mt-2 font-light text-sm leading-relaxed [overflow-wrap:anywhere]">{t.cdNote}</p>
+				</div>
+			</div>
+			<div class="flex gap-5 sm:gap-8 items-start">
+				<img src={`${base}/images/disco/partituras-portada.webp`} alt="" loading="lazy" width="800" height="1078" class="w-28 sm:w-44 h-auto shrink-0" />
+				<div class="min-w-0">
+					<h3 class="font-medium text-xl sm:text-2xl text-[#FFFDF9]">{t.bookTitle}</h3>
+					<p class="mt-2 font-light text-base leading-relaxed text-[#F7E6CA]">{t.bookText}{!scoreShop.url && ` ${t.bookSoon}`}</p>
+					{scoreShop.url
+						? <a href={scoreShop.url} target="_blank" rel="noopener noreferrer" class="inline-block mt-4 py-2 font-medium text-base text-[#F29F38] underline underline-offset-[7px] decoration-1">{t.bookBuy}{scoreShop.price && ` · ${scoreShop.price}`}</a>
+						: <a href="#partituras" class="inline-block mt-4 py-2 font-medium text-base text-[#F29F38] underline underline-offset-[7px] decoration-1">{t.bookSee}</a>}
+				</div>
+			</div>
+		</div>
 	</section>
 
-	<footer class="relative z-30 bg-[#160402] border-t border-[#F7E6CA]/10 px-4 py-10 text-center font-['Montserrat'] font-light text-[11px] tracking-[0.18em] uppercase text-[#F7E6CA]/50">
+	<footer class="relative z-30 bg-[#160402] border-t border-[#F7E6CA]/10 px-4 py-10 flex flex-wrap justify-center gap-y-2 text-center font-['Montserrat'] font-light text-[11px] tracking-[0.18em] uppercase text-[#F7E6CA]/50">
 		<span>© 2027 Mar Morán</span>
 		<span class="mx-1.5 text-[#F29F38]/40" aria-hidden="true">·</span>
 		<a href="https://www.marmoransoprano.com" class="hover:text-[#F29F38] transition-colors">marmoransoprano.com</a>

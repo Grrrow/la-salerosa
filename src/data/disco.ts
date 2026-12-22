@@ -43,20 +43,53 @@ export const teaser = {
 };
 export const makingOf = { src: "/video/provisional-making-of.mp4", youtube: "", provisional: true };
 
-// Críticas: solo citas reales, con autor, medio y enlace
+// Críticas: solo citas reales, con autor, medio y enlace. group: "discos" (álbumes anteriores) u "opera".
 export const press = [
 	{
+		group: "discos", workEs: "Luna clara · Jesús García Leoz", workEn: "Luna clara · Jesús García Leoz",
+		es: "«Aterciopelada y cálida, con unos graves redondos y un registro agudo claro».",
+		en: "“Velvety and warm, with round low notes and a clear upper register.”",
+		author: "Carmen Santamaría", media: "Revista Indie", year: "2021",
+		url: "https://revistaindie.com/mar-moran-y-aurelio-viribay/",
+	},
+	{
+		group: "discos", workEs: "Luna muerta · Manuel Palau", workEn: "Luna muerta · Manuel Palau",
+		es: "«La hermosa voz de Morán, de expresión amplia y poderosa, deja impronta en el oyente».",
+		en: "“Morán's beautiful voice, broad and powerful in expression, leaves its mark on the listener.”",
+		author: "Alejandro Santini Dupeyrón", media: "Melómano", year: "2024",
+		url: "https://www.melomanodigital.com/resena-luna-muerta-canciones-para-voz-y-piano-de-manuel-palau/",
+	},
+	{
+		group: "discos", workEs: "Mientras se borra el mundo · Borja Mariño", workEn: "Mientras se borra el mundo · Borja Mariño",
+		es: "«Magnífica la actuación del pianista Aurelio Viribay, en sus muchas intervenciones».",
+		en: "“A magnificent performance by the pianist Aurelio Viribay, in his many interventions.”",
+		author: "Diego Manuel García", media: "Melómano", year: "2024",
+		url: "https://www.melomanodigital.com/mientras-se-borra-el-mundo/",
+	},
+	{
+		group: "opera", workEs: "Les contes d'Hoffmann · Teatro Colón", workEn: "Les contes d'Hoffmann · Teatro Colón",
 		es: "«Una voz luminosa y lozana, de sólida factura técnica y gran precisión».",
 		en: "“A luminous, youthful voice, of solid technique and great precision.”",
-		author: "Daniel Lara",
-		media: "Opera World",
-		aboutEs: "Sobre Mar Morán en el Teatro Colón, 2026.",
-		aboutEn: "On Mar Morán at the Teatro Colón, 2026. Translated from Spanish.",
+		author: "Daniel Lara", media: "Opera World", year: "2026",
 		url: "https://www.operaworld.es/critica-les-contes-dhoffmann-en-el-teatro-colon-de-buenos-aires/",
+	},
+	{
+		group: "opera", workEs: "Dialogues des Carmélites · Santander", workEn: "Dialogues des Carmélites · Santander",
+		es: "«Voz joven, luminosa y muy bien emitida».",
+		en: "“A young, luminous and very well produced voice.”",
+		author: "Asier Vallejo Ugarte", media: "Scherzo", year: "2025",
+		url: "https://scherzo.es/santander-dialogues-des-carmelites-entre-epocas-oscuras/",
+	},
+	{
+		group: "opera", workEs: "La traviata · Ópera de Oviedo", workEn: "La traviata · Oviedo Opera",
+		es: "«Dibujó con inteligencia el arco completo» de Violetta.",
+		en: "She “intelligently drew the complete arc” of Violetta.",
+		author: "Pablo Gallego", media: "Ópera Actual", year: "2023",
+		url: "https://www.operaactual.com/critica/traviata-ideal-para-debutantes/",
 	},
 ];
 
-// Edición de partituras: al poner url (y price) el enlace pasa de «Pedir información» a «Comprar la edición»
+// Edición de partituras: pendiente la dirección del INNAZ. Al poner url (y price), los enlaces del libro llevan al INNAZ
 export const scoreShop = { url: "", price: "" };
 
 // Plataformas (por ahora, enlaces del single «Soledad»; cambiar a los del álbum el 15 de enero)
@@ -71,11 +104,11 @@ export const platforms = [
 
 // Conciertos 2027. url: enlace de entradas (vacío = sin enlace todavía).
 export const concerts = [
-	{ date: "2027-01-15", es: "15 ene", en: "Jan 15", venue: "Teatro de la Zarzuela", placeEs: "Madrid · Presentación del disco", placeEn: "Madrid · Album launch", url: "" },
-	{ date: "2027-02-14", es: "14 feb", en: "Feb 14", venue: "Santo Domingo de la Calzada", placeEs: "La Rioja", placeEn: "La Rioja", url: "" },
-	{ date: "2027-02-19", es: "19 feb", en: "Feb 19", venue: "Mérida", placeEs: "Extremadura", placeEn: "Extremadura", url: "" },
-	{ date: "2027-02-26", es: "26 feb", en: "Feb 26", venue: "Badajoz", placeEs: "Extremadura", placeEn: "Extremadura", url: "" },
-	{ date: "2027-02-27", es: "27 feb", en: "Feb 27", venue: "Zafra", placeEs: "Extremadura", placeEn: "Extremadura", url: "" },
+	{ date: "2027-01-15", es: "15 ene", en: "Jan 15", venue: "Teatro de la Zarzuela", placeEs: "Madrid · Presentación oficial del disco", placeEn: "Madrid · Official album launch", url: "" },
+	{ date: "2027-02-14", es: "14 feb", en: "Feb 14", venue: "Iglesia de San Francisco", placeEs: "Santo Domingo de la Calzada · Festival Lucrecia Arana", placeEn: "Santo Domingo de la Calzada · Lucrecia Arana Festival", url: "" },
+	{ date: "2027-02-19", es: "19 feb", en: "Feb 19", venue: "Centro Cultural Santo Domingo", placeEs: "Mérida · Fundación Caja Badajoz", placeEn: "Mérida · Fundación Caja Badajoz", url: "" },
+	{ date: "2027-02-26", es: "26 feb", en: "Feb 26", venue: "Fundación Caja Badajoz", placeEs: "Badajoz · Sede de la Fundación", placeEn: "Badajoz · Foundation headquarters", url: "" },
+	{ date: "2027-02-27", es: "27 feb", en: "Feb 27", venue: "Centro Cultural Santa Marina", placeEs: "Zafra · Fundación Caja Badajoz", placeEn: "Zafra · Fundación Caja Badajoz", url: "" },
 	{ date: "2027-04-22", es: "22 abr", en: "Apr 22", venue: "Teatro Colón", placeEs: "Buenos Aires · Salón Dorado", placeEn: "Buenos Aires · Salón Dorado", url: "" },
 	{ date: "2027-10", es: "Oct", en: "Oct", venue: "Ambigú · Teatro de la Zarzuela", placeEs: "Madrid · Fecha por anunciar", placeEn: "Madrid · Date TBA", url: "", tba: true },
 	{ date: "2027-11-06", es: "6 nov", en: "Nov 6", venue: "Montijo", placeEs: "Extremadura", placeEn: "Extremadura", url: "" },
@@ -89,7 +122,7 @@ export const timeline = [
 	{ year: "2027", es: "150 años después, sus canciones vuelven a sonar", en: "150 years on, his songs are heard again" },
 ];
 
-// Colaboradores (créditos del libreto)
+// Colaboradores (créditos del libreto e instituciones). Varios nombres separados por comas salen uno por línea.
 export const crew = [
 	{ es: "Producción musical", en: "Music producer", name: "Javier Monteverde" },
 	{ es: "Grabación, mezcla y mastering", en: "Recording, mixing & mastering", name: "Javier Monteverde · Estudios Cezanne" },
@@ -99,7 +132,7 @@ export const crew = [
 	{ es: "Comunicación", en: "Communication", name: "Gonzalo Lahoz" },
 	{ es: "Traducción al inglés", en: "English translation", name: "Niamh Ní Chonaill" },
 	{ es: "Con el apoyo de", en: "Supported by", name: "Diputación de Badajoz" },
-	{ es: "En colaboración con", en: "In collaboration with", name: "Teatro de la Zarzuela" },
+	{ es: "En colaboración con", en: "In collaboration with", name: "Teatro de la Zarzuela, Junta de Extremadura, CEMART, Embajada de España en Buenos Aires, INNAZ" },
 ];
 
 // Libreto: 20 páginas (public/images/disco/libreto/pNN.webp)

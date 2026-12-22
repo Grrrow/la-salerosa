@@ -85,19 +85,23 @@ const booklet = ["", ...bookletAlts.map(
 		<div class="wrap">
 			<div class="head">
 				<h2>{L("Obras", "Works")}</h2>
-				<p class="txt">{L("Trece canciones y dos romanzas, la mayoría en primera grabación mundial. Elige una obra para leer su letra.", "Thirteen songs and two romanzas, most of them world premiere recordings. Choose a work to read its text.")}</p>
+				<p class="txt">{L("Primera grabación mundial. Elige una obra para leer su letra.", "World premiere recording. Choose a work to read its text.")}</p>
 			</div>
-			<ol class="list works rv">
+			<ol class="list works rv" data-l={lang}>
 				{tracks.map((x, i) => (
 					<li>
 						<details name="obra" open={i === 1}>
 							<summary><span>{x.t}</span><small>{L(x.es, x.en)}</small></summary>
-							<div class:list={["ly", lang === "en" && "two"]}>
+							<div class="ly">
 								<div class="lyh"><h3>{x.t}</h3><p>{L(x.es, x.en)}</p></div>
+								<div class="flags" role="group" aria-label={L("Idioma de la letra", "Language of the text")}>
+									<button type="button" data-l="es" lang="es" aria-pressed={String(lang === "es")}><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#C60B1E" d="M0 0h30v20H0z"/><path fill="#FFC400" d="M0 5h30v10H0z"/></svg>Español</button>
+									<button type="button" data-l="en" lang="en" aria-pressed={String(lang === "en")}><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#C8102E" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#C8102E" stroke-width="4" d="M15 0v20M0 10h30"/></svg>English</button>
+								</div>
 								{x.by && <p class="lyby">{L("Texto de", "Text by")} {L(x.by, x.by.replace(" y Manuel", " and Manuel"))}</p>}
 								<div class="lyt" lang="es">{lyrics[i].es.map((v) => <p>{v}</p>)}</div>
-								{lang === "en" && <div>{lyrics[i].en.map((v) => <p>{v}</p>)}</div>}
-								{lang === "en" && <p class="lyby">Translation by Niamh Ní Chonaill</p>}
+								<div class="lyt" lang="en">{lyrics[i].en.map((v) => <p>{v}</p>)}</div>
+								<p class="lyby tr">{L("Traducción de", "Translation by")} Niamh Ní Chonaill</p>
 							</div>
 						</details>
 					</li>
@@ -114,20 +118,37 @@ const booklet = ["", ...bookletAlts.map(
 				<article class="rv">
 					<img src={img("disco/mar.webp")} alt={L("Mar Morán durante la grabación de La Salerosa", "Mar Morán during the recording of La Salerosa")} loading="lazy" width="1000" height="1250" />
 					<h3>Mar Morán</h3>
-					<p class="txt">{L("Soprano. Ópera, zarzuela y canción de concierto. Ha cantado en el Teatro Real, el Liceu, el Teatro de la Zarzuela y el Teatro Colón de Buenos Aires. Su discografía recupera repertorio español y ha recibido el Melómano de Oro en 2021 y 2024.", "Soprano. Opera, zarzuela and concert song. She has sung at the Teatro Real, the Liceu, the Teatro de la Zarzuela and the Teatro Colón in Buenos Aires. Her recordings recover Spanish repertoire and have won the Melómano de Oro in 2021 and 2024.")}</p>
+					<p class="txt">{L("Soprano lírico-ligera nacida en Badajoz. En 2026 debutó en el Teatro Colón de Buenos Aires como Olympia en «Les contes d'Hoffmann», cantó Inés en «Il trovatore» en el Teatro Real y participó en el estreno mundial de «Las trece rosas rojas», de Cecilia Bercovich, en el Teatro de la Zarzuela.", "Light lyric soprano born in Badajoz. In 2026 she made her debut at the Teatro Colón in Buenos Aires as Olympia in “Les contes d'Hoffmann”, sang Inés in “Il trovatore” at the Teatro Real and took part in the world premiere of Cecilia Bercovich's “Las trece rosas rojas” at the Teatro de la Zarzuela.")}</p>
+					<p class="txt">{L("Ha sido Violetta en «La traviata» y la Reina de la Noche en «Die Zauberflöte» en la Ópera de Oviedo, y Constance en «Dialogues des Carmélites» en Santander. Primer premio del Concurso Martín i Soler en 2021, sus discos dedicados a la canción española han recibido el Melómano de Oro en 2021 y 2024.", "She has sung Violetta in “La traviata” and the Queen of the Night in “Die Zauberflöte” at the Oviedo Opera, and Constance in “Dialogues des Carmélites” in Santander. Winner of the Martín i Soler Competition in 2021, she has received the Melómano de Oro in 2021 and 2024 for her recordings of Spanish song.")}</p>
 				</article>
 				<article class="rv">
 					<img src={img("disco/aurelio.webp")} alt={L("Aurelio Viribay al piano durante la grabación", "Aurelio Viribay at the piano during the recording")} loading="lazy" width="1000" height="1250" />
 					<h3>Aurelio Viribay</h3>
-					<p class="txt">{L("Piano. Especialista en el acompañamiento de cantantes, ha actuado junto a María Bayo, Ainhoa Arteta y Celso Albelo, y es catedrático en la Escuela Superior de Canto de Madrid. Esta es su cuarta grabación con Mar Morán.", "Piano. A specialist in accompanying singers, he has performed with María Bayo, Ainhoa Arteta and Celso Albelo, and is a professor at the Escuela Superior de Canto de Madrid. This is his fourth recording with Mar Morán.")}</p>
+					<p class="txt">{L("Pianista especializado en el acompañamiento de cantantes, ha actuado en recitales con Walter Berry, María Bayo, Ainhoa Arteta, Annalisa Stroppa, Celso Albelo y Saioa Hernández, entre otros. Es catedrático en la Escuela Superior de Canto de Madrid y fue profesor de Repertorio Vocal en dos universidades de música de Viena.", "A pianist specialising in the accompaniment of singers, he has given recitals with Walter Berry, María Bayo, Ainhoa Arteta, Annalisa Stroppa, Celso Albelo and Saioa Hernández, among others. He is a professor at the Escuela Superior de Canto de Madrid and taught vocal repertoire at two music universities in Vienna.")}</p>
+					<p class="txt">{L("Premio Extraordinario de Doctorado de la Universidad Rey Juan Carlos por su tesis sobre la canción de concierto en el Grupo de los Ocho de Madrid. Esta es su cuarta grabación con Mar Morán, tras los discos dedicados a Jesús García Leoz, Manuel Palau y Borja Mariño.", "He received the Universidad Rey Juan Carlos doctoral prize for his thesis on concert song in Madrid's Group of Eight. This is his fourth recording with Mar Morán, after albums devoted to Jesús García Leoz, Manuel Palau and Borja Mariño.")}</p>
 				</article>
 			</div>
-			{press.map((q) => (
-				<blockquote class="press rv">
-					<p>{L(q.es, q.en)}</p>
-					<footer>{q.author}, <a href={q.url} target="_blank" rel="noopener noreferrer">{q.media}</a>. {L(q.aboutEs, q.aboutEn)}</footer>
-				</blockquote>
+		</div>
+	</section>
+
+	<!-- CRÍTICAS: discos anteriores y ópera -->
+	<section class="after" id="criticas">
+		<div class="wrap">
+			<h2>{L("Críticas", "Reviews")}</h2>
+			{[["discos", L("De los discos anteriores", "On the previous albums")], ["opera", L("En la ópera", "On the opera stage")]].map(([g, name]) => (
+				<div class="rv">
+					<h3>{name}</h3>
+					<div class="press">
+						{press.filter((q) => q.group === g).map((q) => (
+							<figure>
+								<blockquote cite={q.url}><p>{L(q.es, q.en)}</p></blockquote>
+								<figcaption><b>{L(q.workEs, q.workEn)}</b>{q.author}, <a href={q.url} target="_blank" rel="noopener noreferrer">{q.media}</a>, {q.year}</figcaption>
+							</figure>
+						))}
+					</div>
+				</div>
 			))}
+			{lang === "en" && <p class="note">Quotes translated from Spanish.</p>}
 		</div>
 	</section>
 
@@ -204,10 +225,10 @@ const booklet = ["", ...bookletAlts.map(
 			<div class="row">
 				<h2>{L("Partituras", "Scores")}</h2>
 				<div class="rv">
-					<p class="big">{L("Las trece canciones de concierto del disco, para voz y piano, reunidas en una edición digital.", "The thirteen concert songs on the album, for voice and piano, gathered in one digital edition.")}</p>
-					<p class="txt">{L("Edición de Javier Povedano, revisada por Mar Morán, en colaboración con el INNAZ.", "Edited by Javier Povedano and revised by Mar Morán, in collaboration with INNAZ.")}</p>
+					<p class="big">{L("Las trece canciones de concierto del disco, para voz y piano, reunidas en un libro.", "The thirteen concert songs on the album, for voice and piano, gathered in one book.")}</p>
+					<p class="txt">{L("Edición de Javier Povedano, revisada por Mar Morán, en colaboración con el INNAZ.", "Edited by Javier Povedano and revised by Mar Morán, in collaboration with INNAZ.")}{!scoreShop.url && L(" Muy pronto disponible en el INNAZ.", " Coming soon from INNAZ.")}</p>
 					{scoreShop.url
-						? <a class="lnk" href={scoreShop.url} target="_blank" rel="noopener noreferrer">{L("Comprar la edición", "Buy the edition")}{scoreShop.price && ` · ${scoreShop.price}`}</a>
+						? <a class="lnk" href={scoreShop.url} target="_blank" rel="noopener noreferrer">{L("Conseguirlo en el INNAZ", "Get it from INNAZ")}{scoreShop.price && ` · ${scoreShop.price}`}</a>
 						: <a class="lnk" href="mailto:info@marmoransoprano.com?subject=Edici%C3%B3n%20de%20partituras%20de%20Oudrid">{L("Pedir información", "Ask about the edition")}</a>}
 				</div>
 			</div>
@@ -239,7 +260,7 @@ const booklet = ["", ...bookletAlts.map(
 		<div class="wrap">
 			<h2 class="head">{L("Colaboradores", "Credits")}</h2>
 			<dl class="crew rv">
-				{crew.map((c) => (<div><dt>{L(c.es, c.en)}</dt><dd>{c.name}</dd></div>))}
+				{crew.map((c) => (<div><dt>{L(c.es, c.en)}</dt>{c.name.split(", ").map((n) => <dd>{n}</dd>)}</div>))}
 			</dl>
 		</div>
 	</section>
@@ -360,7 +381,11 @@ const booklet = ["", ...bookletAlts.map(
 	.disco .works summary:hover span{color:var(--ambar)}
 	.disco .works summary:focus-visible{outline:2px solid var(--ambar);outline-offset:4px}
 	.disco .ly{padding:12px 0 36px;display:grid;gap:20px 32px}
-	.disco .ly.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+	.disco .works[data-l="es"] :is(.lyt[lang="en"],.tr),.disco .works[data-l="en"] .lyt[lang="es"]{display:none}
+	.disco .flags{display:flex;gap:8px 20px;align-self:start}
+	.disco .flags button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:transparent;color:var(--ambar);font:inherit;font-size:14px;cursor:pointer}
+	.disco .flags svg{width:27px;height:18px;flex:none}
+	.disco .flags [aria-pressed="true"]{color:var(--marfil);text-decoration:underline;text-underline-offset:6px}
 	.disco .ly p{white-space:pre-line;margin-bottom:1.1em}
 	.disco .ly div p:last-child{margin-bottom:0}
 	.disco .ly .lyby{grid-column:1/-1;margin:0;font-size:14px;color:var(--suave)}
@@ -374,10 +399,12 @@ const booklet = ["", ...bookletAlts.map(
 		.disco .works summary span{color:var(--suave);transition:color .25s}
 		.disco .works summary:hover span,.disco .works [open] summary span{color:var(--ambar)}
 		.disco .ly{position:absolute;top:0;right:0;width:60%;padding:6px 0 0;font-size:16px;line-height:1.6;align-content:start}
-		.disco .lyh{display:block;grid-column:1/-1}
+		.disco .ly{grid-template-columns:minmax(0,1fr) auto}
+		.disco .lyh{display:block}
+		.disco .lyt{grid-column:1/-1}
 		.disco .lyh h3{margin:0;font-size:clamp(24px,2.4vw,34px);line-height:1.2}
 		.disco .lyh p{margin:6px 0 0;color:var(--suave)}
-		.disco .ly:not(.two) .lyt{columns:2;column-gap:32px}
+		.disco .lyt{columns:2;column-gap:32px}
 		.disco .lyt p{break-inside:avoid}
 	}
 
@@ -385,10 +412,15 @@ const booklet = ["", ...bookletAlts.map(
 	.disco .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
 	.disco .duo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(1)}
 
-	.disco .press{margin:clamp(72px,9vw,128px) 0 0;max-width:760px}
-	.disco .press p{font-size:clamp(22px,2.6vw,36px);line-height:1.35;letter-spacing:-.01em;color:var(--marfil);text-wrap:balance}
-	.disco .press footer{margin-top:20px;font-size:15px;color:var(--suave)}
+	.disco #criticas h3{margin-top:clamp(36px,4vw,56px);padding-bottom:16px;border-bottom:1px solid var(--linea)}
+	.disco .press{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;margin-top:28px}
+	.disco .press figure{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+	.disco .press blockquote{margin:0}
+	.disco .press p{font-size:clamp(19px,1.7vw,23px);line-height:1.4;color:var(--marfil);text-wrap:pretty}
+	.disco .press figcaption{font-size:14px;line-height:1.55;color:var(--suave)}
+	.disco .press b{display:block;font-weight:500;color:var(--crema)}
 	.disco .press a{color:var(--ambar);text-underline-offset:4px;text-decoration-thickness:1px}
+	.disco #criticas .note{margin-top:32px}
 
 	/* libreto */
 	.disco .lib{padding-top:0;scroll-margin-top:112px}
@@ -453,7 +485,7 @@ const booklet = ["", ...bookletAlts.map(
 		.disco .lis .g,.disco .row{grid-template-columns:minmax(0,1fr)}
 		.disco .lis .g{gap:48px}
 		.disco .pack{width:min(58vw,280px)}
-		.disco .duo{grid-template-columns:minmax(0,1fr);gap:48px}
+		.disco .duo{grid-template-columns:minmax(0,1fr);gap:48px}.disco .press{grid-template-columns:minmax(0,1fr)}
 		.disco .spread{aspect-ratio:1;width:min(460px,100%)}
 		.disco .half.l,.disco .leaf{display:none}.disco .half.r{width:100%}
 		.disco .list small{text-align:left}
@@ -461,7 +493,7 @@ const booklet = ["", ...bookletAlts.map(
 		.disco .film{height:min(86vh,130vw)}
 		.disco .dates li{grid-template-columns:4.5em minmax(0,1fr)}.disco .oud{width:min(72vw,320px);margin:0 auto}.disco .years,.disco .crew{grid-template-columns:repeat(2,minmax(0,1fr))}.disco .dates small,.disco .dates .lnk{grid-column:2}
 	}
-	@media(max-width:480px){.disco .ly.two{grid-template-columns:minmax(0,1fr)}.disco .crew{grid-template-columns:minmax(0,1fr);gap:20px}}
+	@media(max-width:480px){.disco .crew{grid-template-columns:minmax(0,1fr);gap:20px}}
 	@media(prefers-reduced-motion:reduce){
 		.disco .rv{opacity:1;transition:none}
 		.disco .leaf,.disco .lnk{transition:none}
@@ -557,6 +589,14 @@ const booklet = ["", ...bookletAlts.map(
 		d.querySelector("summary")!.addEventListener("click", (e) => wide.matches && d.open && e.preventDefault());
 		d.addEventListener("toggle", () => d.open && fitWorks());
 	});
+	/* banderas: cambian el idioma de todas las letras a la vez */
+	works.querySelectorAll<HTMLElement>(".flags button").forEach((b) =>
+		b.addEventListener("click", () => {
+			works.dataset.l = b.dataset.l;
+			works.querySelectorAll<HTMLElement>(".flags button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.l === b.dataset.l)));
+			fitWorks();
+		}),
+	);
 	addEventListener("resize", fitWorks);
 	fitWorks();
 
