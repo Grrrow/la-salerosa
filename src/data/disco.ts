@@ -22,9 +22,32 @@ export const tracks = [
 
 // Spotify: cuando el álbum tenga ID, ponerlo en PUBLIC_SPOTIFY_ALBUM_ID.
 // Mientras tanto se muestra el single «Soledad».
-export const spotifyEmbed = import.meta.env.PUBLIC_SPOTIFY_ALBUM_ID
-	? `https://open.spotify.com/embed/album/${import.meta.env.PUBLIC_SPOTIFY_ALBUM_ID}`
-	: "https://open.spotify.com/embed/track/20hmJoNcYDmd3Y0RjTyREB";
+const albumId = import.meta.env.PUBLIC_SPOTIFY_ALBUM_ID;
+export const spotify = {
+	isAlbum: Boolean(albumId),
+	embed: albumId
+		? `https://open.spotify.com/embed/album/${albumId}`
+		: "https://open.spotify.com/embed/track/20hmJoNcYDmd3Y0RjTyREB",
+};
+
+// Vídeo que va después de la portada (public/video)
+export const video = { src: "/video/soledad-estudio.mp4", poster: "/video/soledad-estudio.webp" };
+
+// Críticas: solo citas reales, con autor, medio y enlace
+export const press = [
+	{
+		es: "«Una voz luminosa y lozana, de sólida factura técnica y gran precisión».",
+		en: "“A luminous, youthful voice, of solid technique and great precision.”",
+		author: "Daniel Lara",
+		media: "Opera World",
+		aboutEs: "Sobre Mar Morán en el Teatro Colón, 2026.",
+		aboutEn: "On Mar Morán at the Teatro Colón, 2026. Translated from Spanish.",
+		url: "https://www.operaworld.es/critica-les-contes-dhoffmann-en-el-teatro-colon-de-buenos-aires/",
+	},
+];
+
+// Edición de partituras: al poner url (y price) el enlace pasa de «Pedir información» a «Comprar la edición»
+export const scoreShop = { url: "", price: "" };
 
 // Plataformas (por ahora, enlaces del single «Soledad»; cambiar a los del álbum el 15 de enero)
 export const platforms = [

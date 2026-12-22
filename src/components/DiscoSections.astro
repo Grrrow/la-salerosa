@@ -2,8 +2,16 @@
 // Secciones de la web del disco «La Salerosa» que siguen a la portada.
 // Criterio de diseño: una sola tipografía (Montserrat), una sola retícula (título a la izquierda, contenido a la derecha),
 // ámbar solo para lo que se puede pulsar y tres movimientos: el disco que sale, el libreto que se pasa y la partitura que se abre.
-// Textos en ES por defecto; data-en lleva la versión inglesa (la cambia el selector ES/EN de la portada).
-import { tracks, spotifyEmbed, platforms, concerts, timeline, crew, booklet as bookletAlts } from "../data/disco";
+// L("español", "inglés") elige el texto según el idioma de la página.
+import { tracks, spotify, video, press, scoreShop, platforms, concerts, timeline, crew, booklet as bookletAlts } from "../data/disco";
+import lyrics from "../data/lyrics.json";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+	lang?: Lang;
+}
+const { lang = "es" } = Astro.props;
+const L = (es: string, en: string) => (lang === "en" ? en : es);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const img = (p: string) => `${base}/images/${p}`;
@@ -11,20 +19,34 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 // Libreto definitivo: hueco en blanco a la izquierda de la portada, como un libro real
 const booklet = ["", ...bookletAlts.map(
-	(alt, i) => `<img src="${img(`disco/libreto/p${pad(i + 1)}.webp`)}" alt="Libreto, página ${i + 1}: ${alt}" width="900" height="900" decoding="async" />`,
+	(alt, i) => `<img src="${img(`disco/libreto/p${pad(i + 1)}.webp`)}" alt="${L("Libreto, página", "Booklet, page")} ${i + 1}: ${alt}" width="900" height="900" decoding="async" />`,
 )];
 ---
 
 <div class="disco">
 	<!-- Menú: no ocupa sitio en la página; aparece al dejar atrás la portada -->
-	<nav id="dnav" aria-label="Secciones del disco">
-		<a href="#escuchar" data-en="Listen">Escuchar</a>
-		<a class="xs" href="#interpretes" data-en="Performers">Intérpretes</a>
-		<a href="#libreto" data-en="Booklet">Libreto</a>
+	<nav id="dnav" aria-label={L("Secciones del disco", "Album sections")}>
+		<a href="#escuchar">{L("Escuchar", "Listen")}</a>
+		<a class="xs" href="#interpretes">{L("Intérpretes", "Performers")}</a>
+		<a href="#libreto">{L("Libreto", "Booklet")}</a>
 		<a class="xs" href="#oudrid">Oudrid</a>
-		<a href="#partituras" data-en="Scores">Partituras</a>
-		<a href="#conciertos" data-en="Concerts">Conciertos</a>
+		<a href="#partituras">{L("Partituras", "Scores")}</a>
+		<a href="#conciertos">{L("Conciertos", "Concerts")}</a>
 	</nav>
+
+	<!-- VÍDEO: la grabación en el estudio. Archivo propio, sin YouTube ni cookies; solo se descarga al pulsar -->
+	<section class="film" id="video">
+		<div class="wrap row">
+			<div>
+				<h2>{L("En el estudio", "In the studio")}</h2>
+				<p class="txt">{L("Mar Morán y Aurelio Viribay durante la grabación del disco. Suena «Soledad».", "Mar Morán and Aurelio Viribay recording the album. The song is “Soledad”.")}</p>
+			</div>
+			<div class="vid rv" id="vid">
+				<video id="film" src={`${base}${video.src}`} poster={`${base}${video.poster}`} width="720" height="1280" preload="none" playsinline aria-label={L("Vídeo de la grabación de «Soledad»", "Video of the recording of “Soledad”")}></video>
+				<button type="button" class="play" id="filmplay" aria-label={L("Ver el vídeo", "Play the video")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></button>
+			</div>
+		</div>
+	</section>
 
 	<!-- ESCUCHAR: el disco sale de la portada con el scroll -->
 	<section class="lis" id="escuchar">
@@ -37,12 +59,18 @@ const booklet = ["", ...bookletAlts.map(
 						<div class="hole"></div>
 					</div>
 					<div class="case" id="case">
-						<img src={img("disco/cover-700.webp")} alt="Portada del disco La Salerosa" loading="lazy" width="700" height="700" />
+						<img src={img("disco/cover-700.webp")} alt={L("Portada del disco La Salerosa", "La Salerosa album cover")} loading="lazy" width="700" height="700" />
 					</div>
 				</div>
 				<div>
-					<h2 data-en="Listen">Escuchar</h2>
-					<div class="sp" id="sp" data-src={spotifyEmbed}></div>
+					<h2>{L("Escuchar", "Listen")}</h2>
+					<div class:list={["sp", spotify.isAlbum && "tall"]} id="sp" data-src={spotify.embed} data-title={L("Reproductor de Spotify", "Spotify player")}>
+						<button type="button" id="spplay">
+							<span class="tri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+							<span><b>{spotify.isAlbum ? "La Salerosa" : "Soledad"}</b><small>{L("Escuchar en Spotify", "Listen on Spotify")}</small></span>
+						</button>
+					</div>
+					<p class="note">{L("El reproductor se carga al pulsar y Spotify puede usar sus propias cookies.", "The player loads when you press play, and Spotify may set its own cookies.")}</p>
 					<div class="plats">
 						{platforms.map((p) => (
 							<a href={p.url} target="_blank" rel="noopener noreferrer" data-stream-platform={p.name.toLowerCase().replace(/\s/g, "-")}>{p.name}</a>
@@ -57,12 +85,22 @@ const booklet = ["", ...bookletAlts.map(
 	<section class="first" id="obras">
 		<div class="wrap row">
 			<div>
-				<h2 data-en="Works">Obras</h2>
-				<p class="txt" data-en="Thirteen songs and two romanzas, most of them recorded for the first time.">Trece canciones y dos romanzas, la mayoría grabadas por primera vez.</p>
+				<h2>{L("Obras", "Works")}</h2>
+				<p class="txt">{L("Trece canciones y dos romanzas, la mayoría en primera grabación mundial. Pulsa en una obra para leer su letra.", "Thirteen songs and two romanzas, most of them world premiere recordings. Open a work to read its text.")}</p>
 			</div>
-			<ol class="list rv">
-				{tracks.map((x) => (
-					<li><span>{x.t}</span><small data-en={x.en}>{x.es}</small></li>
+			<ol class="list works rv">
+				{tracks.map((x, i) => (
+					<li>
+						<details name="obra">
+							<summary><span>{x.t}</span><small>{L(x.es, x.en)}</small></summary>
+							<div class:list={["ly", lang === "en" && "two"]}>
+								{x.by && <p class="lyby">{L("Texto de", "Text by")} {L(x.by, x.by.replace(" y Manuel", " and Manuel"))}</p>}
+								<div lang="es">{lyrics[i].es.map((v) => <p>{v}</p>)}</div>
+								{lang === "en" && <div>{lyrics[i].en.map((v) => <p>{v}</p>)}</div>}
+								{lang === "en" && <p class="lyby">Translation by Niamh Ní Chonaill</p>}
+							</div>
+						</details>
+					</li>
 				))}
 			</ol>
 		</div>
@@ -71,19 +109,25 @@ const booklet = ["", ...bookletAlts.map(
 	<!-- INTÉRPRETES -->
 	<section id="interpretes">
 		<div class="wrap">
-			<h2 data-en="Performers">Intérpretes</h2>
+			<h2>{L("Intérpretes", "Performers")}</h2>
 			<div class="duo">
 				<article class="rv">
-					<img src={img("disco/mar.webp")} alt="Mar Morán durante la grabación de La Salerosa" loading="lazy" width="1000" height="1250" />
+					<img src={img("disco/mar.webp")} alt={L("Mar Morán durante la grabación de La Salerosa", "Mar Morán during the recording of La Salerosa")} loading="lazy" width="1000" height="1250" />
 					<h3>Mar Morán</h3>
-					<p class="txt" data-en="Soprano. Opera, zarzuela and concert song. She has sung at the Teatro Real, the Liceu, the Teatro de la Zarzuela and the Teatro Colón in Buenos Aires. Her recordings recover Spanish repertoire and have won the Melómano de Oro in 2021 and 2024.">Soprano. Ópera, zarzuela y canción de concierto. Ha cantado en el Teatro Real, el Liceu, el Teatro de la Zarzuela y el Teatro Colón de Buenos Aires. Su discografía recupera repertorio español y ha recibido el Melómano de Oro en 2021 y 2024.</p>
+					<p class="txt">{L("Soprano. Ópera, zarzuela y canción de concierto. Ha cantado en el Teatro Real, el Liceu, el Teatro de la Zarzuela y el Teatro Colón de Buenos Aires. Su discografía recupera repertorio español y ha recibido el Melómano de Oro en 2021 y 2024.", "Soprano. Opera, zarzuela and concert song. She has sung at the Teatro Real, the Liceu, the Teatro de la Zarzuela and the Teatro Colón in Buenos Aires. Her recordings recover Spanish repertoire and have won the Melómano de Oro in 2021 and 2024.")}</p>
 				</article>
 				<article class="rv">
-					<img src={img("disco/aurelio.webp")} alt="Aurelio Viribay al piano durante la grabación" loading="lazy" width="1000" height="1250" />
+					<img src={img("disco/aurelio.webp")} alt={L("Aurelio Viribay al piano durante la grabación", "Aurelio Viribay at the piano during the recording")} loading="lazy" width="1000" height="1250" />
 					<h3>Aurelio Viribay</h3>
-					<p class="txt" data-en="Piano. A specialist in accompanying singers, he has performed with María Bayo, Ainhoa Arteta and Celso Albelo, and is a professor at the Escuela Superior de Canto de Madrid. This is his fourth recording with Mar Morán.">Piano. Especialista en el acompañamiento de cantantes, ha actuado junto a María Bayo, Ainhoa Arteta y Celso Albelo, y es catedrático en la Escuela Superior de Canto de Madrid. Esta es su cuarta grabación con Mar Morán.</p>
+					<p class="txt">{L("Piano. Especialista en el acompañamiento de cantantes, ha actuado junto a María Bayo, Ainhoa Arteta y Celso Albelo, y es catedrático en la Escuela Superior de Canto de Madrid. Esta es su cuarta grabación con Mar Morán.", "Piano. A specialist in accompanying singers, he has performed with María Bayo, Ainhoa Arteta and Celso Albelo, and is a professor at the Escuela Superior de Canto de Madrid. This is his fourth recording with Mar Morán.")}</p>
 				</article>
 			</div>
+			{press.map((q) => (
+				<blockquote class="press rv">
+					<p>{L(q.es, q.en)}</p>
+					<footer>{q.author}, <a href={q.url} target="_blank" rel="noopener noreferrer">{q.media}</a>. {L(q.aboutEs, q.aboutEn)}</footer>
+				</blockquote>
+			))}
 		</div>
 	</section>
 
@@ -91,18 +135,18 @@ const booklet = ["", ...bookletAlts.map(
 	<section class="lib" id="libreto">
 		<div class="wrap">
 			<div class="libh">
-				<h2 data-en="Booklet">Libreto</h2>
-				<p class="txt" data-en="Click a page to read it larger.">Pulsa en una página para leerla en grande.</p>
+				<h2>{L("Libreto", "Booklet")}</h2>
+				<p class="txt">{L("Pulsa en una página para leerla en grande.", "Click a page to read it larger.")}</p>
 			</div>
 			<div class="bk rv">
-				<div class="spread" id="spread" role="region" aria-label="Libreto del disco" aria-roledescription="libro">
+				<div class="spread" id="spread" role="region" aria-label={L("Libreto del disco", "Album booklet")}>
 					<div class="half l" id="hl"></div>
 					<div class="half r" id="hr"></div>
 				</div>
 				<div class="bkbar">
-					<button type="button" id="prev" aria-label="Página anterior">←</button>
+					<button type="button" id="prev" aria-label={L("Página anterior", "Previous page")}>←</button>
 					<span id="pc" aria-live="polite"></span>
-					<button type="button" id="next" aria-label="Página siguiente">→</button>
+					<button type="button" id="next" aria-label={L("Página siguiente", "Next page")}>→</button>
 				</div>
 			</div>
 		</div>
@@ -114,13 +158,13 @@ const booklet = ["", ...bookletAlts.map(
 		<div class="wrap row">
 			<h2>Cristóbal<br />Oudrid</h2>
 			<div class="rv" id="notas">
-				<p class="big" data-en="One of the great names of 19th-century zarzuela, almost forgotten today. He wrote around a hundred zarzuelas and conducted the orchestras of the Teatro de la Zarzuela and the Teatro Real.">Uno de los nombres de la zarzuela del siglo XIX, hoy casi olvidado. Escribió un centenar de zarzuelas y dirigió las orquestas del Teatro de la Zarzuela y del Teatro Real.</p>
-				<p class="txt" data-en="With his salon songs he entered Madrid's musical gatherings of the mid-19th century, to the rhythm of seguidillas, boleros, habaneras and jotas.">Con sus canciones de salón entró en los ambientes musicales del Madrid de mediados de siglo, a ritmo de seguidilla, bolero, habanera y jota.</p>
+				<p class="big">{L("Uno de los nombres de la zarzuela del siglo XIX, hoy casi olvidado. Escribió un centenar de zarzuelas y dirigió las orquestas del Teatro de la Zarzuela y del Teatro Real.", "One of the great names of 19th-century zarzuela, almost forgotten today. He wrote around a hundred zarzuelas and conducted the orchestras of the Teatro de la Zarzuela and the Teatro Real.")}</p>
+				<p class="txt">{L("Con sus canciones de salón entró en los ambientes musicales del Madrid de mediados de siglo, a ritmo de seguidilla, bolero, habanera y jota.", "With his salon songs he entered Madrid's musical gatherings of the mid-19th century, to the rhythm of seguidillas, boleros, habaneras and jotas.")}</p>
 				<dl class="years">
-					{timeline.map((t) => (<div><dt>{t.year}</dt><dd data-en={t.en}>{t.es}</dd></div>))}
+					{timeline.map((t) => (<div><dt>{t.year}</dt><dd>{L(t.es, t.en)}</dd></div>))}
 				</dl>
-				<a class="lnk" id="tonotes" href="#libreto" data-en="Read the programme notes">Leer las notas al programa</a>
-				<p class="by" data-en="By José Prieto Marugán and Aurelio Viribay, in the booklet">De José Prieto Marugán y Aurelio Viribay, en el libreto</p>
+				<a class="lnk" id="tonotes" href="#libreto">{L("Leer las notas al programa", "Read the programme notes")}</a>
+				<p class="by">{L("De José Prieto Marugán y Aurelio Viribay, en el libreto", "By José Prieto Marugán and Aurelio Viribay, in the booklet")}</p>
 			</div>
 		</div>
 	</section>
@@ -130,21 +174,22 @@ const booklet = ["", ...bookletAlts.map(
 		<div class="wrap">
 			<div class="stage">
 				<div class="open" id="open">
-					<button type="button" class="bc" id="bc" data-zoom={img("disco/partituras-contraportada-z.webp")} aria-label="Ampliar la contraportada">
-						<img src={img("disco/partituras-contraportada.webp")} alt="Contraportada de la edición, con el índice de las trece canciones" loading="lazy" width="800" height="1078" />
+					<button type="button" class="bc" id="bc" data-zoom={img("disco/partituras-contraportada-z.webp")} aria-label={L("Ampliar la contraportada", "Enlarge the back cover")}>
+						<img src={img("disco/partituras-contraportada.webp")} alt={L("Contraportada de la edición, con el índice de las trece canciones", "Back cover of the edition, listing the thirteen songs")} loading="lazy" width="800" height="1078" />
 					</button>
-					<button type="button" class="fc" data-zoom={img("disco/partituras-portada-z.webp")} aria-label="Ampliar la portada">
-						<img src={img("disco/partituras-portada.webp")} alt="Portada de Cristóbal Oudrid, Trece canciones de concierto, para voz y piano" loading="lazy" width="800" height="1078" />
+					<button type="button" class="fc" data-zoom={img("disco/partituras-portada-z.webp")} aria-label={L("Ampliar la portada", "Enlarge the front cover")}>
+						<img src={img("disco/partituras-portada.webp")} alt={L("Portada de Cristóbal Oudrid, Trece canciones de concierto, para voz y piano", "Front cover of Cristóbal Oudrid, Thirteen concert songs, for voice and piano")} loading="lazy" width="800" height="1078" />
 					</button>
 				</div>
 			</div>
 			<div class="row">
-				<h2 data-en="Scores">Partituras</h2>
+				<h2>{L("Partituras", "Scores")}</h2>
 				<div class="rv">
-					<p class="big" data-en="The thirteen concert songs on the album, for voice and piano, gathered in one digital edition.">Las trece canciones de concierto del disco, para voz y piano, reunidas en una edición digital.</p>
-					<p class="txt" data-en="Edited by Javier Povedano and revised by Mar Morán, in collaboration with INNAZ.">Edición de Javier Povedano, revisada por Mar Morán, en colaboración con el INNAZ.</p>
-					<!-- Pendiente: enlace de compra de la edición -->
-					<a class="lnk" href="mailto:info@marmoransoprano.com?subject=Edici%C3%B3n%20de%20partituras%20de%20Oudrid" data-en="Ask about the edition">Pedir información</a>
+					<p class="big">{L("Las trece canciones de concierto del disco, para voz y piano, reunidas en una edición digital.", "The thirteen concert songs on the album, for voice and piano, gathered in one digital edition.")}</p>
+					<p class="txt">{L("Edición de Javier Povedano, revisada por Mar Morán, en colaboración con el INNAZ.", "Edited by Javier Povedano and revised by Mar Morán, in collaboration with INNAZ.")}</p>
+					{scoreShop.url
+						? <a class="lnk" href={scoreShop.url} target="_blank" rel="noopener noreferrer">{L("Comprar la edición", "Buy the edition")}{scoreShop.price && ` · ${scoreShop.price}`}</a>
+						: <a class="lnk" href="mailto:info@marmoransoprano.com?subject=Edici%C3%B3n%20de%20partituras%20de%20Oudrid">{L("Pedir información", "Ask about the edition")}</a>}
 				</div>
 			</div>
 		</div>
@@ -153,15 +198,18 @@ const booklet = ["", ...bookletAlts.map(
 	<!-- CONCIERTOS -->
 	<section id="conciertos">
 		<div class="wrap row">
-			<h2 data-en="Concerts 2027">Conciertos 2027</h2>
+			<div>
+				<h2>{L("Conciertos 2027", "Concerts 2027")}</h2>
+				{concerts.some((c) => !c.url) && <a class="lnk" href="#newsletter">{L("Avísame cuando haya entradas", "Tell me when tickets are out")}</a>}
+			</div>
 			<ul class="list dates rv">
 				{concerts.map((c) => (
 					<li>
-						<time datetime={c.date} data-en={c.en}>{c.es}</time>
+						<time datetime={c.date}>{L(c.es, c.en)}</time>
 						<span>{c.venue}</span>
 						{c.url
-							? <a class="lnk" href={c.url} target="_blank" rel="noopener noreferrer" data-en="Tickets">Entradas</a>
-							: <small data-en={c.placeEn}>{c.placeEs}</small>}
+							? <a class="lnk" href={c.url} target="_blank" rel="noopener noreferrer">{L("Entradas", "Tickets")}</a>
+							: <small>{L(c.placeEs, c.placeEn)}</small>}
 					</li>
 				))}
 			</ul>
@@ -171,26 +219,26 @@ const booklet = ["", ...bookletAlts.map(
 	<!-- COLABORADORES -->
 	<section class="after" id="colaboradores">
 		<div class="wrap row">
-			<h2 data-en="Credits">Colaboradores</h2>
+			<h2>{L("Colaboradores", "Credits")}</h2>
 			<dl class="crew rv">
-				{crew.map((c) => (<div><dt data-en={c.en}>{c.es}</dt><dd>{c.name}</dd></div>))}
+				{crew.map((c) => (<div><dt>{L(c.es, c.en)}</dt><dd>{c.name}</dd></div>))}
 			</dl>
 		</div>
 	</section>
 
 	<!-- CIERRE: palabras de Mar en el libreto -->
-	<section class="fin after" aria-label="Cierre">
+	<section class="fin after" aria-label={L("Cierre", "Closing words")}>
 		<div class="wrap">
 			<blockquote class="rv">
-				<p lang="es">Hoy, la música de Cristóbal Oudrid deja de pertenecer al silencio para quedarse, por fin, en el tiempo.</p>
+				<p>{L("Hoy, la música de Cristóbal Oudrid deja de pertenecer al silencio para quedarse, por fin, en el tiempo.", "Today, the music of Cristóbal Oudrid no longer belongs to silence. It is here, at last, to stay.")}</p>
 				<footer>Mar Morán</footer>
 			</blockquote>
 		</div>
 	</section>
 
-	<dialog class="zoom" id="zoom" aria-label="Página ampliada">
+	<dialog class="zoom" id="zoom" aria-label={L("Página ampliada", "Enlarged page")}>
 		<img id="zimg" alt="" />
-		<button type="button" id="zclose" aria-label="Cerrar">×</button>
+		<button type="button" id="zclose" aria-label={L("Cerrar", "Close")}>×</button>
 	</dialog>
 </div>
 
@@ -236,8 +284,24 @@ const booklet = ["", ...bookletAlts.map(
 	.disco .cd .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 	.disco .cd .face img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 	.disco .cd .hole{position:absolute;left:50%;top:50%;width:11%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--caoba);box-shadow:0 0 0 9px rgba(230,226,220,.4)}
-	.disco .sp{margin-top:28px;height:352px;border-radius:12px;overflow:hidden;background:#240804}
-	.disco .sp iframe{width:100%;height:352px;border:0;display:block}
+	.disco .sp{margin-top:28px;height:152px;border-radius:12px;overflow:hidden;background:#240804}
+	.disco .sp.tall{height:352px}
+	.disco .sp iframe{width:100%;height:100%;border:0;display:block}
+	.disco .sp button{width:100%;height:100%;display:flex;align-items:center;gap:20px;padding:0 28px;border:0;background:transparent;color:var(--marfil);font:inherit;text-align:left;cursor:pointer}
+	.disco .sp button:focus-visible{outline-offset:-4px}
+	.disco .sp b{display:block;font-weight:500;font-size:20px;line-height:1.3}
+	.disco .sp small{font-size:14px;color:var(--suave)}
+	.disco .tri,.disco .play{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ambar);color:var(--caoba);display:grid;place-items:center;transition:background-color .25s}
+	.disco .sp button:hover .tri,.disco .play:hover{background:#ffb65c}
+	.disco .tri svg,.disco .play svg{width:28px;height:28px;margin-left:2px}
+	.disco .note{font-size:13px;line-height:1.5;color:var(--suave);margin-top:12px}
+
+	/* vídeo */
+	.disco .film{padding:clamp(88px,8vw,120px) 0 clamp(40px,5vw,72px)}
+	.disco .vid{position:relative;width:min(100%,420px,calc((100vh - 180px)*.5625));aspect-ratio:9/16;background:#240804}
+	.disco .vid video{width:100%;height:100%;object-fit:cover;display:block}
+	.disco .play{position:absolute;left:24px;bottom:24px;padding:0;border:0;cursor:pointer}
+	.disco .vid.on .play{display:none}
 	.disco .plats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin-top:18px}
 	.disco .plats a{color:var(--suave);text-decoration:none;padding:6px 0;transition:color .25s}
 	.disco .plats a:hover{color:var(--ambar)}
@@ -252,9 +316,29 @@ const booklet = ["", ...bookletAlts.map(
 	.disco .dates time{color:var(--suave)}
 	.disco .dates .lnk{margin:0;padding:0}
 
+	/* letras: cada obra se despliega */
+	.disco .works li{display:block;padding:0}
+	.disco .works li:first-child{padding:0}
+	.disco .works summary{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:baseline;gap:4px 20px;padding:13px 0;cursor:pointer;list-style:none}
+	.disco .works summary::-webkit-details-marker{display:none}
+	.disco .works summary::after{content:"+";color:var(--ambar);font-weight:400;font-size:20px;line-height:1;text-align:right}
+	.disco .works [open] summary::after{content:"–"}
+	.disco .works summary:hover span{color:var(--ambar)}
+	.disco .works summary:focus-visible{outline:2px solid var(--ambar);outline-offset:4px}
+	.disco .ly{padding:12px 0 36px;display:grid;gap:20px 32px}
+	.disco .ly.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+	.disco .ly p{white-space:pre-line;margin-bottom:1.1em}
+	.disco .ly div p:last-child{margin-bottom:0}
+	.disco .ly .lyby{grid-column:1/-1;margin:0;font-size:14px;color:var(--suave)}
+
 	/* intérpretes */
 	.disco .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
 	.disco .duo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;filter:grayscale(1)}
+
+	.disco .press{margin:clamp(72px,9vw,128px) 0 0;max-width:760px}
+	.disco .press p{font-size:clamp(22px,2.6vw,36px);line-height:1.35;letter-spacing:-.01em;color:var(--marfil);text-wrap:balance}
+	.disco .press footer{margin-top:20px;font-size:15px;color:var(--suave)}
+	.disco .press a{color:var(--ambar);text-underline-offset:4px;text-decoration-thickness:1px}
 
 	/* libreto */
 	.disco .lib{padding-top:0;scroll-margin-top:112px}
@@ -320,10 +404,12 @@ const booklet = ["", ...bookletAlts.map(
 		.disco .duo{grid-template-columns:minmax(0,1fr);gap:48px}
 		.disco .spread{aspect-ratio:1;width:min(460px,100%)}
 		.disco .half.l,.disco .leaf{display:none}.disco .half.r{width:100%}
-		.disco .list:not(.dates) li{display:block}.disco .list small{text-align:left}.disco .list:not(.dates) small{display:block}
+		.disco .list small{text-align:left}
+		.disco .works summary{grid-template-columns:minmax(0,1fr) 16px}.disco .works summary small{grid-row:2}.disco .works summary::after{grid-column:2;grid-row:1}
+		.disco .vid{width:min(100%,360px)}
 		.disco .dates li{grid-template-columns:5em minmax(0,1fr)}.disco .dates small,.disco .dates .lnk{grid-column:2}
 	}
-	@media(max-width:480px){.disco .crew{grid-template-columns:minmax(0,1fr);gap:20px}}
+	@media(max-width:480px){.disco .ly.two{grid-template-columns:minmax(0,1fr)}.disco .crew{grid-template-columns:minmax(0,1fr);gap:20px}}
 	@media(prefers-reduced-motion:reduce){
 		.disco .rv{opacity:1;transition:none}
 		.disco .leaf,.disco .lnk{transition:none}
@@ -357,7 +443,7 @@ const booklet = ["", ...bookletAlts.map(
 		cd.style.transform = `translateX(${cdOut * (mob() ? 48 : 56)}%) rotate(${cdOut * 120 + ang}deg)`;
 	};
 
-	/* Spotify: el iframe solo se carga al acercarse a la sección; el disco gira mientras suena */
+	/* Spotify: nada de Spotify se carga hasta pulsar; el disco gira mientras suena */
 	let ang = 0,
 		spinning = false;
 	const spin = () => {
@@ -371,13 +457,23 @@ const booklet = ["", ...bookletAlts.map(
 		const src = sp.dataset.src!;
 		const holder = document.createElement("div");
 		sp.replaceChildren(holder);
+		const name = () => {
+			const f = sp.querySelector("iframe");
+			if (f) f.title = sp.dataset.title!;
+		};
 		const w = window as any;
 		const fallback = () => {
-			sp.innerHTML = `<iframe title="La Salerosa en Spotify" src="${src}?utm_source=generator&theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+			sp.innerHTML = `<iframe src="${src}?utm_source=generator&theme=0" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+			name();
 		};
 		w.onSpotifyIframeApiReady = (API: any) => {
 			const uri = src.replace("https://open.spotify.com/embed/", "spotify:").replace("/", ":");
-			API.createController(holder, { uri, width: "100%", height: 352, theme: "dark" }, (c: any) => {
+			API.createController(holder, { uri, width: "100%", height: sp.classList.contains("tall") ? 352 : 152, theme: "dark" }, (c: any) => {
+				name();
+				c.addListener("ready", () => {
+					name();
+					c.play();
+				});
 				c.addListener("playback_update", (e: any) => {
 					const play = !e.data.isPaused;
 					if (play && !spinning) requestAnimationFrame(spin);
@@ -391,16 +487,16 @@ const booklet = ["", ...bookletAlts.map(
 		s.onerror = fallback;
 		document.body.appendChild(s);
 	};
-	const spIO = new IntersectionObserver(
-		(es) => {
-			if (es[0].isIntersecting) {
-				spIO.disconnect();
-				loadSpotify();
-			}
-		},
-		{ rootMargin: "400px" },
-	);
-	spIO.observe($("escuchar"));
+	$("spplay").addEventListener("click", loadSpotify, { once: true });
+
+	/* Vídeo del estudio */
+	const film = $("film") as HTMLVideoElement;
+	$("filmplay").addEventListener("click", () => {
+		$("vid").classList.add("on");
+		film.controls = true;
+		film.play();
+		film.focus();
+	});
 
 	/* Libreto página a página. P[0] es el hueco en blanco a la izquierda de la portada; P[n] es la página n. */
 	const P = [...document.querySelectorAll<HTMLTemplateElement>("template.bpage")].map((t) => t.innerHTML);
@@ -510,6 +606,7 @@ const booklet = ["", ...bookletAlts.map(
 	const open = $("open"),
 		bc = $("bc"),
 		nav = $("dnav"),
+		vid = $("video"),
 		oud = $("oudrid"),
 		links = [...nav.querySelectorAll<HTMLAnchorElement>("a")],
 		secs = links.map((a) => document.querySelector<HTMLElement>(a.getAttribute("href")!)!);
@@ -533,7 +630,7 @@ const booklet = ["", ...bookletAlts.map(
 			}
 		}
 		// El menú aparece cuando la primera sección ya ocupa la pantalla y toma el color de la sección que tiene debajo
-		nav.classList.toggle("show", lis.getBoundingClientRect().top < 60);
+		nav.classList.toggle("show", vid.getBoundingClientRect().top < 60);
 		const c = oud.getBoundingClientRect();
 		nav.classList.toggle("light", c.top <= 28 && c.bottom > 28);
 		let cur = -1;

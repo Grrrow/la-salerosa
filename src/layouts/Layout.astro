@@ -2,44 +2,45 @@
 import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 
+import { tracks } from '../data/disco';
+import lyrics from '../data/lyrics.json';
+import type { Lang } from '../data/i18n';
+
 interface Props {
+	lang?: Lang;
 	title?: string;
 	description?: string;
 	image?: string;
 }
 
+const { lang = 'es', image = '/images/og-share-1200x630.jpg' } = Astro.props;
+const L = (es: string, en: string) => (lang === 'en' ? en : es);
 const {
-	title = 'La Salerosa — Mar Morán y Aurelio Viribay | Canciones Líricas de Cristóbal Oudrid',
-	description = 'Primera grabación mundial de «La Salerosa» y las Canciones Líricas de Cristóbal Oudrid. La soprano Mar Morán y el pianista Aurelio Viribay rescatan joyas inéditas de la canción española y la zarzuela del siglo XIX.',
-	image = '/images/og-share-1200x630.jpg',
+	title = L(
+		'La Salerosa — Mar Morán y Aurelio Viribay | Canciones Líricas de Cristóbal Oudrid',
+		'La Salerosa — Mar Morán & Aurelio Viribay | Songs by Cristóbal Oudrid',
+	),
+	description = L(
+		'«La Salerosa»: quince canciones y romanzas de Cristóbal Oudrid, la mayoría en primera grabación mundial. Mar Morán, soprano, y Aurelio Viribay, piano. Libreto, letras, partituras y conciertos.',
+		'“La Salerosa”: fifteen songs and romanzas by Cristóbal Oudrid, most of them world premiere recordings. Mar Morán, soprano, and Aurelio Viribay, piano. Booklet, song texts, scores and concerts.',
+	),
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const siteUrl = (
 	import.meta.env.PUBLIC_SITE_URL || 'https://www.marmoransoprano.com/lasalerosa'
 ).replace(/\/$/, '');
-const canonicalUrl = siteUrl;
+const urlEs = siteUrl;
+const urlEn = `${siteUrl}/en`;
+const canonicalUrl = lang === 'en' ? urlEn : urlEs;
 const ogImageUrl = `${siteUrl}${image.startsWith('/') ? image : `/${image}`}`;
 const albumCoverUrl = `${siteUrl}/images/cover-1800.jpg`;
 const audioPreviewUrl = `${siteUrl}/audio/02-La%20salerosa'web.mp3`;
-
-const tracks = [
-	'La Macarena',
-	'La Salerosa',
-	'Soledad',
-	'La hamaca',
-	'La pajarita',
-	'La huevera de Fuencarral',
-	'Malagueña',
-	'Fugaz Ventura',
-	'Tres por ciento',
-	'Ojos negros y ojos azules',
-	'Nueva rondalla Aragonesa',
-	'El torero Rozicler',
-	'El mareíto',
-	'Me acuerdo',
-	'Te acuerdas',
-];
+const coverAlt = L(
+	'Portada de La Salerosa — Canciones Líricas de Cristóbal Oudrid por la soprano Mar Morán y el pianista Aurelio Viribay',
+	'Cover of La Salerosa — Lyric Songs by Cristóbal Oudrid, by soprano Mar Morán and pianist Aurelio Viribay',
+);
+const trackNames = tracks.map((x) => x.t).join(', ');
 
 const jsonLd = {
 	'@context': 'https://schema.org',
@@ -49,7 +50,7 @@ const jsonLd = {
 			'@id': `${canonicalUrl}/#webpage`,
 			url: canonicalUrl,
 			name: title,
-			inLanguage: 'es-ES',
+			inLanguage: L('es-ES', 'en'),
 			description,
 			isPartOf: {
 				'@type': 'WebSite',
@@ -70,7 +71,7 @@ const jsonLd = {
 		},
 		{
 			'@type': 'Person',
-			'@id': `${canonicalUrl}/#aurelio-viribay`,
+			'@id': `${urlEs}/#aurelio-viribay`,
 			name: 'Aurelio Viribay',
 			jobTitle: 'Pianista',
 			description:
@@ -83,7 +84,7 @@ const jsonLd = {
 		},
 		{
 			'@type': 'Person',
-			'@id': `${canonicalUrl}/#cristobal-oudrid`,
+			'@id': `${urlEs}/#cristobal-oudrid`,
 			name: 'Cristóbal Oudrid',
 			birthDate: '1825-02-07',
 			deathDate: '1877-03-13',
@@ -96,10 +97,10 @@ const jsonLd = {
 		},
 		{
 			'@type': 'MusicAlbum',
-			'@id': `${canonicalUrl}/#album`,
+			'@id': `${urlEs}/#album`,
 			name: 'La Salerosa — Canciones Líricas de Cristóbal Oudrid',
-			alternateName: 'La Salerosa (World Premiere Recording)',
-			url: canonicalUrl,
+			alternateName: 'La Salerosa. Lyric Songs by Cristóbal Oudrid',
+			url: urlEs,
 			image: albumCoverUrl,
 			datePublished: '2027-01-15',
 			albumProductionType: 'https://schema.org/StudioAlbum',
@@ -112,21 +113,20 @@ const jsonLd = {
 				'Música clásica española',
 				'Canción de concierto del siglo XIX',
 			],
-			description:
-				'Primera grabación mundial (World Premiere Recording) de las Canciones Líricas de Cristóbal Oudrid, interpretadas por la soprano Mar Morán y el pianista Aurelio Viribay.',
+			description,
 			recordLabel: {
 				'@type': 'MusicGroup',
 				name: 'Cezanne Producciones',
 			},
 			byArtist: [
 				{ '@id': 'https://www.marmoransoprano.com/#mar-moran' },
-				{ '@id': `${canonicalUrl}/#aurelio-viribay` },
+				{ '@id': `${urlEs}/#aurelio-viribay` },
 			],
 			numTracks: tracks.length,
 			track: {
 				'@type': 'ItemList',
 				numberOfItems: tracks.length,
-				itemListElement: tracks.map((trackName, index) => ({
+				itemListElement: tracks.map(({ t: trackName, by }, index) => ({
 					'@type': 'ListItem',
 					position: index + 1,
 					item: {
@@ -136,9 +136,16 @@ const jsonLd = {
 						genre: ['Canción lírica española', 'Canción española', 'Zarzuela'],
 						byArtist: [
 							{ '@id': 'https://www.marmoransoprano.com/#mar-moran' },
-							{ '@id': `${canonicalUrl}/#aurelio-viribay` },
+							{ '@id': `${urlEs}/#aurelio-viribay` },
 						],
-						composer: { '@id': `${canonicalUrl}/#cristobal-oudrid` },
+						composer: { '@id': `${urlEs}/#cristobal-oudrid` },
+						recordingOf: {
+							'@type': 'MusicComposition',
+							name: trackName,
+							composer: { '@id': `${urlEs}/#cristobal-oudrid` },
+							...(by ? { lyricist: by.split(' y Manuel del').map((n, k) => ({ '@type': 'Person', name: k ? `Manuel del${n}` : n })) } : {}),
+							lyrics: { '@type': 'CreativeWork', inLanguage: 'es', text: lyrics[index].es.join('\n\n') },
+						},
 						...(trackName === 'La Salerosa'
 							? {
 									isrcCode: 'ES69I2602186',
@@ -200,26 +207,35 @@ const jsonLd = {
 			mainEntity: [
 				{
 					'@type': 'Question',
-					name: '¿Qué es «La Salerosa» de Mar Morán y Aurelio Viribay?',
+					name: L('¿Qué es «La Salerosa» de Mar Morán y Aurelio Viribay?', 'What is “La Salerosa” by Mar Morán and Aurelio Viribay?'),
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: '«La Salerosa» es la primera grabación mundial (World Premiere Recording) de las Canciones Líricas del compositor español Cristóbal Oudrid (1825–1877), interpretadas por la soprano Mar Morán y el pianista Aurelio Viribay.',
+						text: L(
+							'«La Salerosa» es un disco con quince obras del compositor español Cristóbal Oudrid (1825–1877), trece canciones y dos romanzas, la mayoría en primera grabación mundial. Lo interpretan la soprano Mar Morán y el pianista Aurelio Viribay.',
+							'“La Salerosa” is an album of fifteen works by the Spanish composer Cristóbal Oudrid (1825–1877), thirteen songs and two romanzas, most of them world premiere recordings, performed by soprano Mar Morán and pianist Aurelio Viribay.',
+						),
 					},
 				},
 				{
 					'@type': 'Question',
-					name: '¿Quién fue Cristóbal Oudrid en la historia de la zarzuela y la canción española?',
+					name: L('¿Quién fue Cristóbal Oudrid en la historia de la zarzuela y la canción española?', 'Who was Cristóbal Oudrid?'),
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: 'Cristóbal Oudrid (Badajoz, 1825 – Madrid, 1877) fue uno de los compositores y directores fundamentales del romanticismo musical español, cofundador de la gran zarzuela del siglo XIX y autor de un valioso catálogo de canciones líricas españolas para voz y piano.',
+						text: L(
+							'Cristóbal Oudrid (Badajoz, 1825 – Madrid, 1877) fue uno de los compositores y directores fundamentales del romanticismo musical español, cofundador de la gran zarzuela del siglo XIX y autor de un valioso catálogo de canciones líricas españolas para voz y piano.',
+							'Cristóbal Oudrid (Badajoz, 1825 – Madrid, 1877) was a Spanish composer and conductor, one of the names of 19th-century zarzuela, and the author of songs for voice and piano.',
+						),
 					},
 				},
 				{
 					'@type': 'Question',
-					name: '¿Qué canciones de Cristóbal Oudrid incluye el disco «La Salerosa»?',
+					name: L('¿Qué canciones de Cristóbal Oudrid incluye el disco «La Salerosa»?', 'Which works by Cristóbal Oudrid are on “La Salerosa”?'),
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: 'El álbum reúne 15 canciones líricas españolas (13 canciones y 2 romanzas): La Macarena, La Salerosa, Soledad, La hamaca, La pajarita, La huevera de Fuencarral, Malagueña, Fugaz Ventura, Tres por ciento, Ojos negros y ojos azules, Nueva rondalla Aragonesa, El torero Rozicler, El mareíto, Me acuerdo y Te acuerdas.',
+						text: L(
+							`El álbum reúne quince obras (trece canciones y dos romanzas): ${trackNames}.`,
+							`The album gathers fifteen works (thirteen songs and two romanzas): ${trackNames}.`,
+						),
 					},
 				},
 			],
@@ -229,7 +245,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="es" class="w-full bg-[#160402]">
+<html lang={lang} class="w-full bg-[#160402]">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -242,9 +258,11 @@ const jsonLd = {
 			href={`${base}/apple-touch-icon.png`}
 		/>
 		<link rel="canonical" href={canonicalUrl} />
-		<link rel="alternate" hreflang="es" href={canonicalUrl} />
-		<link rel="alternate" hreflang="en" href={`${canonicalUrl}?lang=en`} />
-		<link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+		<link rel="alternate" hreflang="es" href={urlEs} />
+		<link rel="alternate" hreflang="en" href={urlEn} />
+		<link rel="alternate" hreflang="x-default" href={urlEs} />
+		{/* Los enlaces antiguos con ?lang=en llevan ahora a la página en inglés */}
+		{lang === 'es' && <script is:inline define:vars={{ en: `${base}/en/` }}>if (new URLSearchParams(location.search).get('lang') === 'en') location.replace(en + location.hash);</script>}
 
 		<!-- Preload LCP Hero Image en WebP ligero para máxima puntuación en Core Web Vitals -->
 		<link
@@ -266,10 +284,6 @@ const jsonLd = {
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta
-			name="keywords"
-			content="Cristóbal Oudrid, Mar Morán, Aurelio Viribay, La Salerosa, Canciones líricas de Cristóbal Oudrid, Canción española, Zarzuela, Canción lírica española, Soprano Mar Morán, música clásica española, canción de concierto siglo XIX, primera grabación mundial"
-		/>
 		<meta name="author" content="Mar Morán · Aurelio Viribay" />
 		<meta
 			name="robots"
@@ -278,7 +292,8 @@ const jsonLd = {
 
 		<!-- Open Graph / Social -->
 		<meta property="og:type" content="music.album" />
-		<meta property="og:locale" content="es_ES" />
+		<meta property="og:locale" content={L('es_ES', 'en_GB')} />
+		<meta property="og:locale:alternate" content={L('en_GB', 'es_ES')} />
 		<meta property="og:site_name" content="La Salerosa · Mar Morán" />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:title" content={title} />
@@ -288,7 +303,7 @@ const jsonLd = {
 		<meta property="og:image:height" content="630" />
 		<meta
 			property="og:image:alt"
-			content="Portada de La Salerosa — Canciones Líricas de Cristóbal Oudrid por la soprano Mar Morán y el pianista Aurelio Viribay"
+			content={coverAlt}
 		/>
 
 		<!-- Twitter Card -->
@@ -298,7 +313,7 @@ const jsonLd = {
 		<meta name="twitter:image" content={ogImageUrl} />
 		<meta
 			name="twitter:image:alt"
-			content="Portada de La Salerosa — Canciones Líricas de Cristóbal Oudrid por Mar Morán y Aurelio Viribay"
+			content={coverAlt}
 		/>
 
 		<!-- Datos Estructurados Schema.org (JSON-LD) para Google Knowledge Graph -->
