@@ -86,19 +86,20 @@ const booklet = ["", ...bookletAlts.map(
 
 	<!-- OBRAS -->
 	<section class="first" id="obras">
-		<div class="wrap row">
-			<div>
+		<div class="wrap">
+			<div class="head">
 				<h2>{L("Obras", "Works")}</h2>
-				<p class="txt">{L("Trece canciones y dos romanzas, la mayoría en primera grabación mundial. Pulsa en una obra para leer su letra.", "Thirteen songs and two romanzas, most of them world premiere recordings. Open a work to read its text.")}</p>
+				<p class="txt">{L("Trece canciones y dos romanzas, la mayoría en primera grabación mundial. Elige una obra para leer su letra.", "Thirteen songs and two romanzas, most of them world premiere recordings. Choose a work to read its text.")}</p>
 			</div>
 			<ol class="list works rv">
 				{tracks.map((x, i) => (
 					<li>
-						<details name="obra">
+						<details name="obra" open={i === 1}>
 							<summary><span>{x.t}</span><small>{L(x.es, x.en)}</small></summary>
 							<div class:list={["ly", lang === "en" && "two"]}>
+								<div class="lyh"><h3>{x.t}</h3><p>{L(x.es, x.en)}</p></div>
 								{x.by && <p class="lyby">{L("Texto de", "Text by")} {L(x.by, x.by.replace(" y Manuel", " and Manuel"))}</p>}
-								<div lang="es">{lyrics[i].es.map((v) => <p>{v}</p>)}</div>
+								<div class="lyt" lang="es">{lyrics[i].es.map((v) => <p>{v}</p>)}</div>
 								{lang === "en" && <div>{lyrics[i].en.map((v) => <p>{v}</p>)}</div>}
 								{lang === "en" && <p class="lyby">Translation by Niamh Ní Chonaill</p>}
 							</div>
@@ -159,16 +160,17 @@ const booklet = ["", ...bookletAlts.map(
 	<!-- OUDRID Y NOTAS AL PROGRAMA -->
 	<section class="cream" id="oudrid">
 		<div class="wrap row">
-			<h2>Cristóbal<br />Oudrid</h2>
+			<img class="oud" src={img("disco/oudrid.webp")} alt={L("Retrato grabado de Cristóbal Oudrid", "Engraved portrait of Cristóbal Oudrid")} loading="lazy" width="640" height="891" />
 			<div class="rv" id="notas">
+				<h2>Cristóbal Oudrid</h2>
 				<p class="big">{L("Uno de los nombres de la zarzuela del siglo XIX, hoy casi olvidado. Escribió un centenar de zarzuelas y dirigió las orquestas del Teatro de la Zarzuela y del Teatro Real.", "One of the great names of 19th-century zarzuela, almost forgotten today. He wrote around a hundred zarzuelas and conducted the orchestras of the Teatro de la Zarzuela and the Teatro Real.")}</p>
 				<p class="txt">{L("Con sus canciones de salón entró en los ambientes musicales del Madrid de mediados de siglo, a ritmo de seguidilla, bolero, habanera y jota.", "With his salon songs he entered Madrid's musical gatherings of the mid-19th century, to the rhythm of seguidillas, boleros, habaneras and jotas.")}</p>
-				<dl class="years">
-					{timeline.map((t) => (<div><dt>{t.year}</dt><dd>{L(t.es, t.en)}</dd></div>))}
-				</dl>
 				<a class="lnk" id="tonotes" href="#libreto">{L("Leer las notas al programa", "Read the programme notes")}</a>
 				<p class="by">{L("De José Prieto Marugán y Aurelio Viribay, en el libreto", "By José Prieto Marugán and Aurelio Viribay, in the booklet")}</p>
 			</div>
+			<dl class="years">
+				{timeline.map((t) => (<div><dt>{t.year}</dt><dd>{L(t.es, t.en)}</dd></div>))}
+			</dl>
 		</div>
 	</section>
 
@@ -200,8 +202,8 @@ const booklet = ["", ...bookletAlts.map(
 
 	<!-- CONCIERTOS -->
 	<section id="conciertos">
-		<div class="wrap row">
-			<div>
+		<div class="wrap">
+			<div class="head libh">
 				<h2>{L("Conciertos 2027", "Concerts 2027")}</h2>
 				{concerts.some((c) => !c.url) && <a class="lnk" href="#newsletter">{L("Avísame cuando haya entradas", "Tell me when tickets are out")}</a>}
 			</div>
@@ -210,9 +212,8 @@ const booklet = ["", ...bookletAlts.map(
 					<li>
 						<time datetime={c.date}>{L(c.es, c.en)}</time>
 						<span>{c.venue}</span>
-						{c.url
-							? <a class="lnk" href={c.url} target="_blank" rel="noopener noreferrer">{L("Entradas", "Tickets")}</a>
-							: <small>{L(c.placeEs, c.placeEn)}</small>}
+						<small>{L(c.placeEs, c.placeEn)}</small>
+						{c.url && <a class="lnk" href={c.url} target="_blank" rel="noopener noreferrer">{L("Entradas", "Tickets")}</a>}
 					</li>
 				))}
 			</ul>
@@ -221,8 +222,8 @@ const booklet = ["", ...bookletAlts.map(
 
 	<!-- COLABORADORES -->
 	<section class="after" id="colaboradores">
-		<div class="wrap row">
-			<h2>{L("Colaboradores", "Credits")}</h2>
+		<div class="wrap">
+			<h2 class="head">{L("Colaboradores", "Credits")}</h2>
 			<dl class="crew rv">
 				{crew.map((c) => (<div><dt>{L(c.es, c.en)}</dt><dd>{c.name}</dd></div>))}
 			</dl>
@@ -259,6 +260,8 @@ const booklet = ["", ...bookletAlts.map(
 	.disco h2{font:500 clamp(30px,3.6vw,50px)/1.08 Montserrat,sans-serif;letter-spacing:-.02em;color:var(--marfil);margin:0;text-wrap:balance}
 	.disco h3{font:500 20px/1.3 Montserrat,sans-serif;color:var(--marfil);margin:24px 0 0}
 	.disco p{margin:0}
+	.disco .head{margin-bottom:clamp(36px,4.5vw,64px)}
+	.disco .head .lnk{margin:0}
 	.disco .txt{color:var(--suave);max-width:52ch;margin-top:12px}
 	.disco .big{font-size:clamp(20px,2vw,26px);line-height:1.45;color:var(--marfil);max-width:34ch;text-wrap:pretty}
 	.disco .big+.txt{margin-top:20px}
@@ -320,7 +323,10 @@ const booklet = ["", ...bookletAlts.map(
 	.disco .list li:first-child{padding-top:6px}
 	.disco .list span{color:var(--marfil);font-weight:400}
 	.disco .list small{font-size:14px;color:var(--suave);text-align:right}
-	.disco .dates li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;padding:20px 0}
+	.disco .dates li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr) auto;padding:22px 0}
+	.disco .dates li:first-child{padding-top:22px;border-top:1px solid var(--linea)}
+	.disco .dates span,.disco .dates time{font-size:clamp(19px,1.8vw,24px);line-height:1.3}
+	.disco .dates small{text-align:left;font-size:16px}
 	.disco .dates time{color:var(--suave)}
 	.disco .dates .lnk{margin:0;padding:0}
 
@@ -338,6 +344,22 @@ const booklet = ["", ...bookletAlts.map(
 	.disco .ly p{white-space:pre-line;margin-bottom:1.1em}
 	.disco .ly div p:last-child{margin-bottom:0}
 	.disco .ly .lyby{grid-column:1/-1;margin:0;font-size:14px;color:var(--suave)}
+	.disco .lyh{display:none}
+	/* en ordenador la lista queda a la izquierda y la letra elegida, siempre a la vista, a la derecha */
+	@media(min-width:821px){
+		.disco .works{position:relative}
+		.disco .works li{width:32%}
+		.disco .works summary{display:block;padding:11px 0}
+		.disco .works summary::after,.disco .works [open] summary::after,.disco .works summary small{display:none}
+		.disco .works summary span{color:var(--suave);transition:color .25s}
+		.disco .works summary:hover span,.disco .works [open] summary span{color:var(--ambar)}
+		.disco .ly{position:absolute;top:0;right:0;width:60%;padding:6px 0 0;font-size:16px;line-height:1.6;align-content:start}
+		.disco .lyh{display:block;grid-column:1/-1}
+		.disco .lyh h3{margin:0;font-size:clamp(24px,2.4vw,34px);line-height:1.2}
+		.disco .lyh p{margin:6px 0 0;color:var(--suave)}
+		.disco .ly:not(.two) .lyt{columns:2;column-gap:32px}
+		.disco .lyt p{break-inside:avoid}
+	}
 
 	/* intérpretes */
 	.disco .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,56px)}
@@ -378,10 +400,12 @@ const booklet = ["", ...bookletAlts.map(
 	/* oudrid */
 	.disco .cream{background:var(--crema);color:#3a1308;--suave:#5b3022;--linea:rgba(94,18,7,.2)}
 	.disco .cream h2,.disco .cream .big,.disco .cream .lnk{color:var(--carmesi)}
-	.disco .years{margin:48px 0 0}
-	.disco .years div{display:grid;grid-template-columns:5.5em minmax(0,1fr);padding:14px 0;border-top:1px solid var(--linea)}
-	.disco .years dt{font-weight:500;color:var(--carmesi)}
-	.disco .years dd{margin:0}
+	.disco #oudrid .row{align-items:center}
+	.disco .oud{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+	.disco #oudrid .big{margin-top:28px}
+	.disco .years{grid-column:1/-1;margin:clamp(24px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+	.disco .years dt{font-weight:500;font-size:clamp(22px,2.2vw,30px);line-height:1.2;color:var(--carmesi)}
+	.disco .years dd{margin:6px 0 0;font-size:16px;line-height:1.5}
 	.disco .by{font-size:14px;color:var(--suave);margin-top:6px}
 
 	/* partituras */
@@ -393,7 +417,7 @@ const booklet = ["", ...bookletAlts.map(
 	.disco .open img{width:100%;height:100%;object-fit:cover;display:block}
 
 	/* colaboradores */
-	.disco .crew{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+	.disco .crew{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px}
 	.disco .crew dt{font-size:14px;color:var(--suave)}
 	.disco .crew dd{margin:2px 0 0;color:var(--marfil);font-weight:400}
 
@@ -415,7 +439,7 @@ const booklet = ["", ...bookletAlts.map(
 		.disco .list small{text-align:left}
 		.disco .works summary{grid-template-columns:minmax(0,1fr) 16px}.disco .works summary small{grid-row:2}.disco .works summary::after{grid-column:2;grid-row:1}
 		.disco .film{height:min(86vh,130vw)}
-		.disco .dates li{grid-template-columns:5em minmax(0,1fr)}.disco .dates small,.disco .dates .lnk{grid-column:2}
+		.disco .dates li{grid-template-columns:4.5em minmax(0,1fr)}.disco .oud{width:min(72vw,320px);margin:0 auto}.disco .years,.disco .crew{grid-template-columns:repeat(2,minmax(0,1fr))}.disco .dates small,.disco .dates .lnk{grid-column:2}
 	}
 	@media(max-width:480px){.disco .ly.two{grid-template-columns:minmax(0,1fr)}.disco .crew{grid-template-columns:minmax(0,1fr);gap:20px}}
 	@media(prefers-reduced-motion:reduce){
@@ -498,6 +522,24 @@ const booklet = ["", ...bookletAlts.map(
 	$("spplay").addEventListener("click", loadSpotify, { once: true });
 
 	/* Vídeo del estudio */
+	/* obras: en ordenador siempre hay una letra abierta; en móvil empiezan todas cerradas */
+	const wide = matchMedia("(min-width:821px)"),
+		works = document.querySelector<HTMLElement>(".disco .works")!,
+		obras = [...works.querySelectorAll("details")],
+		fitWorks = () => {
+			works.style.minHeight = "";
+			if (!wide.matches) return;
+			if (!obras.some((d) => d.open)) obras[1].open = true;
+			works.style.minHeight = works.querySelector<HTMLElement>("[open] .ly")!.offsetHeight + "px";
+		};
+	if (!wide.matches) obras.forEach((d) => (d.open = false));
+	obras.forEach((d) => {
+		d.querySelector("summary")!.addEventListener("click", (e) => wide.matches && d.open && e.preventDefault());
+		d.addEventListener("toggle", () => d.open && fitWorks());
+	});
+	addEventListener("resize", fitWorks);
+	fitWorks();
+
 	const film = $("film") as HTMLVideoElement,
 		filmDlg = $("filmdlg") as HTMLDialogElement;
 	$("filmplay").addEventListener("click", () => {
