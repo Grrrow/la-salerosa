@@ -30,8 +30,8 @@ export const spotify = {
 		: "https://open.spotify.com/embed/track/20hmJoNcYDmd3Y0RjTyREB",
 };
 
-// Vídeo que va después de la portada (public/video)
-export const video = { src: "/video/soledad-estudio.mp4", poster: "/video/soledad-estudio.webp" };
+// Vídeo que se abre desde la foto del estudio (public/video)
+export const video = { src: "/video/soledad-estudio.mp4" };
 
 // Críticas: solo citas reales, con autor, medio y enlace
 export const press = [
